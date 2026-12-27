@@ -243,6 +243,15 @@ namespace Revolusyon.Tests
             Assert.Greater(hard, 13);
         }
 
+        [Test] public void Attack_clip_strikes_exactly_when_the_move_can_hit()
+        {
+            var m = new FighterStats().Heavy; float last = -1f;
+            Assert.AreEqual(AttackTiming.StrikeStart, AttackTiming.ClipTime(m, m.Startup));
+            Assert.AreEqual(AttackTiming.StrikeEnd, AttackTiming.ClipTime(m, m.Startup + m.Active));
+            Assert.AreEqual(1f, AttackTiming.ClipTime(m, m.Total + 5));
+            for (int i = 0; i <= m.Total; i++) { float t = AttackTiming.ClipTime(m, i); Assert.IsTrue(t > last, "step " + i); last = t; }
+        }
+
         [Test] public void Clock_runs_sixty_steps_a_second_and_limits_catch_up()
         {
             var c = new StepClock(); int n = 0;

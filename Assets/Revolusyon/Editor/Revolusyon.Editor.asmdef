@@ -1,0 +1,1 @@
+{ "name": "Revolusyon.Editor", "rootNamespace": "Revolusyon.EditorTools", "references": ["Revolusyon.Core", "Revolusyon.Game", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"], "includePlatforms": ["Editor"], "autoReferenced": true }

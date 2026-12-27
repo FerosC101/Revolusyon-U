@@ -1,0 +1,1 @@
+{ "name": "Revolusyon.Game", "rootNamespace": "Revolusyon.Game", "references": ["Revolusyon.Core", "Unity.InputSystem", "UnityEngine.UI"], "autoReferenced": true }

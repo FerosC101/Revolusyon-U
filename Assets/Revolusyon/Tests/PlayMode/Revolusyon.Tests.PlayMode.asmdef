@@ -1,0 +1,1 @@
+{ "name": "Revolusyon.Tests.PlayMode", "rootNamespace": "Revolusyon.Tests", "references": ["Revolusyon.Core", "Revolusyon.Game", "UnityEngine.TestRunner", "UnityEditor.TestRunner"], "overrideReferences": true, "precompiledReferences": ["nunit.framework.dll"], "autoReferenced": false, "defineConstraints": ["UNITY_INCLUDE_TESTS"] }
