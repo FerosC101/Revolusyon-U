@@ -2,6 +2,8 @@
 
 A one-on-one fighting game made with Unity. The first fighter is SUGA-ROLL.
 
+> **Status:** first version, not yet opened in Unity. The fight rules are tested; the scenes, controls and visuals are not.
+
 ## Open it
 
 1. Install [Git LFS](https://git-lfs.com) before cloning. The models and textures need it.
