@@ -1,0 +1,35 @@
+# Unity
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+*.csproj
+*.sln
+*.slnx
+*.unityproj
+*.pidb
+*.booproj
+*.pdb
+*.mdb
+*.apk
+*.aab
+*.unitypackage
+sysinfo.txt
+crashlytics-build.properties
+# Tools
+!Tools/CoreTests/CoreTests.csproj
+Tools/**/bin/
+Tools/**/obj/
+__pycache__/
+*.blend1
+# Editors and system
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
