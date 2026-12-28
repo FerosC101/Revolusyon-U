@@ -80,5 +80,20 @@ namespace Revolusyon.Core
             Air = new MoveData { Name = "Falling Belly", Level = HitLevel.Overhead, Startup = 9, Active = 8, Recovery = 14, Damage = 100, ChipDamage = 10, Hitstun = 21, HitStop = 8, Knockback = 55, BoxForward = 100, BoxWidth = 850, BoxBottom = 0, BoxHeight = 1000 },
             Special = new MoveData { Name = "Karaoke Night", Startup = 38, Active = 16, Recovery = 40, Damage = 340, ChipDamage = 50, Hitstun = 42, Blockstun = 24, HitStop = 14, Knockback = 140, MeterCost = 100, MeterGain = 0, BoxWidth = 2100, BoxBottom = 0, BoxHeight = 1900 }
         };
+
+        /// <summary>
+        /// Tall and athletic, with long reach from her bag: a quick elbow, a family size cake thrown down from overhead, and a whole warehouse rack.
+        /// Damage is her design sheet's number times ten where the sheet has the move.
+        /// </summary>
+        public static FighterStats Hoardencia() => new FighterStats
+        {
+            Id = "hoardencia", DisplayName = "HOARDENCIA",
+            WalkForward = 46, WalkBack = 38, JumpSpeed = 155, JumpDrift = 56, Width = 700, StandHeight = 1700, CrouchHeight = 1150,
+            Light = new MoveData { Name = "Elbow Out", Startup = 5, Active = 3, Recovery = 10, Damage = 50, ChipDamage = 5, Hitstun = 17, Blockstun = 11, HitStop = 5, Knockback = 48, BoxWidth = 550, BoxBottom = 1100, BoxHeight = 400 },
+            Heavy = new MoveData { Name = "Family Size", Startup = 22, Active = 5, Recovery = 27, Damage = 180, ChipDamage = 18, Hitstun = 28, Blockstun = 18, HitStop = 12, Knockback = 100, Lunge = 6, MeterGain = 15, BoxWidth = 850, BoxBottom = 0, BoxHeight = 1700 },
+            CrouchLight = new MoveData { Name = "Wet Floor", Level = HitLevel.Low, Startup = 8, Active = 4, Recovery = 14, Damage = 50, ChipDamage = 5, Hitstun = 18, Blockstun = 11, HitStop = 5, Knockback = 48, BoxWidth = 700, BoxBottom = 0, BoxHeight = 450 },
+            Air = new MoveData { Name = "Falling Bag", Level = HitLevel.Overhead, Startup = 8, Active = 7, Recovery = 12, Damage = 80, ChipDamage = 8, Hitstun = 20, HitStop = 7, Knockback = 50, BoxForward = 150, BoxWidth = 750, BoxBottom = 0, BoxHeight = 950 },
+            Special = new MoveData { Name = "Warehouse Avalanche", Startup = 40, Active = 14, Recovery = 42, Damage = 370, ChipDamage = 55, Hitstun = 42, Blockstun = 24, HitStop = 16, Knockback = 140, MeterCost = 100, MeterGain = 0, BoxWidth = 2200, BoxBottom = 0, BoxHeight = 1900 }
+        };
     }
 }

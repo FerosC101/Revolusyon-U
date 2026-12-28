@@ -80,6 +80,12 @@ namespace Revolusyon.EditorTools
                 Folder = "TomasTagay", Prefix = "TT_", Stats = FighterPresets.TomasTagay, Accent = new Color(.92f, .62f, .16f), Stride = .65f, AttackFace = "Rage",
                 Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Props", "T_Props", .34f), ("Glow", "T_Glow", 1f) }, // Glow: the song, the beer and the foam
                 Moves = { ["Light"] = "LazyBackhand", ["Heavy"] = "BellyFlop", ["CrouchLight"] = "ClogKick", ["Special"] = "KaraokeNight" }
+            },
+            new FighterSource
+            {
+                Folder = "Hoardencia", Prefix = "HD_", Stats = FighterPresets.Hoardencia, Accent = new Color(.72f, .2f, .24f), Stride = .62f, AttackFace = "Grin_Confident",
+                Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Props", "T_Props", .34f), ("Glow", "T_Glow", 1f), ("Glass", "T_Glass", .34f) }, SeeThrough = "Glass", // Glow: streaks and dust. Glass: the cake lids
+                Moves = { ["Light"] = "ElbowOut", ["Heavy"] = "FamilySize", ["CrouchLight"] = "WetFloor", ["Special"] = "WarehouseAvalanche" }
             }
         };
 
