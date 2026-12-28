@@ -33,6 +33,8 @@ namespace Revolusyon.EditorTools
             public Color Accent;
             public float Stride;                       // metres one walk cycle covers
             public string AttackFace;
+            /// <summary>Clips played one after another when the fighter is picked, before its idle. They must not be used in Moves.</summary>
+            public string[] Entrance = Array.Empty<string>();
             /// <summary>Which clip each game state plays, where the clip has its own name. Clips not used by any state are added under their own name, ready for later moves.</summary>
             public Dictionary<string, string> Moves = new Dictionary<string, string>();
         }
@@ -58,9 +60,14 @@ namespace Revolusyon.EditorTools
             },
             new FighterSource
             {
-                Folder = "LolaVolta", Prefix = "LV_", Stats = FighterPresets.LolaVolta, Accent = new Color(.25f, .65f, 1f), Stride = 1.25f, AttackFace = "Rage",
+                Folder = "LolaVolta", Prefix = "LV_", Stats = FighterPresets.LolaVolta, Accent = new Color(.25f, .65f, 1f), Stride = 1f, AttackFace = "Rage",
                 Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Bike", "T_Bike", .34f), ("Mech", "T_Mech", .34f), ("Glass", "T_Glass", .34f) }, SeeThrough = "Glass",
-                Moves = { ["Light"] = "BumperTap", ["Heavy"] = "RoboSlam", ["CrouchLight"] = "TailSwing", ["Special"] = "HighVoltageWheel" }
+                Entrance = new[] { "Entrance", "MechaLola" }, // the only place the e-bike is seen; she fights as the robot
+                Moves =
+                {
+                    ["Idle"] = "MechaIdle", ["WalkForward"] = "MechaWalk", ["WalkBack"] = "MechaWalkBack", ["Crouch"] = "MechaCrouch", ["Jump"] = "MechaJump", ["Block"] = "MechaBlock", ["BlockCrouch"] = "MechaBlockCrouch",
+                    ["Light"] = "MechaPunch", ["Heavy"] = "MechaSlam", ["CrouchLight"] = "MechaSweep", ["Air"] = "MechaDrop", ["Special"] = "MechaWheel", ["Hit"] = "MechaHit", ["KnockedOut"] = "MechaKnockedOut", ["Victory"] = "MechaVictory"
+                }
             }
         };
 
@@ -153,11 +160,11 @@ namespace Revolusyon.EditorTools
 
             var clips = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<AnimationClip>().Where(c => !c.name.StartsWith("__preview__", StringComparison.Ordinal)).ToDictionary(c => c.name);
             string ClipFor(string state) => source.Moves.TryGetValue(state, out var own) ? own : state;
-            var missing = Clips.Select(ClipFor).Where(c => !clips.ContainsKey(c)).ToArray(); if (missing.Length > 0) throw new InvalidOperationException($"{fbx} has no clip for: {string.Join(", ", missing)}");
+            var missing = Clips.Select(ClipFor).Concat(source.Entrance).Where(c => !clips.ContainsKey(c)).ToArray(); if (missing.Length > 0) throw new InvalidOperationException($"{fbx} has no clip for: {string.Join(", ", missing)}");
             string controllerPath = $"{folder}/{source.Folder}.controller"; AssetDatabase.DeleteAsset(controllerPath);
             var controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath); var machine = controller.layers[0].stateMachine;
             foreach (var c in Clips) { var s = machine.AddState(c); s.motion = clips[ClipFor(c)]; if (c == "Idle") machine.defaultState = s; }
-            foreach (var c in clips.Keys.Except(Clips.Select(ClipFor)).OrderBy(c => c, StringComparer.Ordinal)) machine.AddState(c).motion = clips[c];
+            foreach (var c in clips.Keys.Except(Clips.Select(ClipFor)).OrderBy(c => c, StringComparer.Ordinal)) machine.AddState(Clips.Contains(c) ? "Unused" + c : c).motion = clips[c]; // her bike has its own Idle, which is not the game's Idle
 
             // Root moves and mirrors; "Turn" makes the fighter look along +X; the model keeps the rotation it was imported with.
             var root = new GameObject(source.Folder); var turn = new GameObject("Turn").transform; turn.SetParent(root.transform, false); turn.localRotation = Quaternion.Euler(0f, 90f, 0f);
@@ -170,7 +177,7 @@ namespace Revolusyon.EditorTools
             }
             var animator = model.GetComponent<Animator>(); if (animator == null) animator = model.AddComponent<Animator>();
             animator.runtimeAnimatorController = controller; animator.applyRootMotion = false; animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-            var view = root.AddComponent<FighterView>(); view.Animator = animator; view.Stride = source.Stride; view.AttackFace = source.AttackFace;
+            var view = root.AddComponent<FighterView>(); view.Animator = animator; view.Stride = source.Stride; view.AttackFace = source.AttackFace; view.Entrance = source.Entrance;
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{folder}/{source.Folder}.prefab"); UnityEngine.Object.DestroyImmediate(root);
 
             string path = $"{Data}/{source.Folder}.asset"; var def = AssetDatabase.LoadAssetAtPath<FighterDefinition>(path);
@@ -198,7 +205,7 @@ namespace Revolusyon.EditorTools
             }
 
             Make(Scenes.MainMenu, () => { Cam(new Vector3(-1.1f, 1.15f, -4.2f)); Statue(roster, .55f, -1f); new GameObject("Main Menu").AddComponent<MainMenuScreen>(); });
-            Make(Scenes.CharacterSelect, () => { Cam(new Vector3(0f, .75f, -6.2f)); new GameObject("Character Select").AddComponent<CharacterSelectScreen>().Roster = roster; });
+            Make(Scenes.CharacterSelect, () => { Cam(new Vector3(0f, .9f, -7.2f)); new GameObject("Character Select").AddComponent<CharacterSelectScreen>().Roster = roster; });
             Make(Scenes.Fight, () =>
             {
                 var runner = new GameObject("Fight").AddComponent<FightRunner>(); runner.Roster = roster; runner.Camera = Cam(new Vector3(0f, 1.15f, -6f)).gameObject.AddComponent<FightCamera>();

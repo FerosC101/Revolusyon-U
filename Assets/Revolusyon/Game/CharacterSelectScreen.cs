@@ -7,7 +7,7 @@ namespace Revolusyon.Game
     public sealed class CharacterSelectScreen : MonoBehaviour
     {
         [SerializeField] FighterRoster _roster;
-        Button _first; Text _title; int _picking; readonly FighterView[] _shown = new FighterView[2];
+        Button _first; Text _title; int _picking; float _ready; readonly FighterView[] _shown = new FighterView[2];
 
         public FighterRoster Roster { get => _roster; set => _roster = value; }
 
@@ -40,7 +40,8 @@ namespace Revolusyon.Game
             GameSession.Picks[_picking] = f;
             var v = _shown[_picking] = Instantiate(f.Prefab); int side = _picking == 0 ? -1 : 1;
             v.transform.position = new Vector3(side * 1.5f, 0f, 0f); v.transform.localScale = new Vector3(-side, 1f, 1f);
-            if (++_picking > 1) { _title.text = "GET READY"; Invoke(nameof(Go), .9f); } else Ask();
+            _ready = Mathf.Max(_ready, Time.time + v.Enter() + .5f); // the fight waits for both entrances
+            if (++_picking > 1) { _title.text = "GET READY"; Invoke(nameof(Go), Mathf.Max(.9f, _ready - Time.time)); } else Ask();
         }
 
         void Go() => Scenes.Load(Scenes.Fight);
@@ -48,7 +49,7 @@ namespace Revolusyon.Game
         void Back()
         {
             if (_picking != 1) { CancelInvoke(); Scenes.Load(Scenes.MainMenu); return; }
-            Destroy(_shown[0].gameObject); GameSession.Picks[0] = null; _picking = 0; Ask();
+            Destroy(_shown[0].gameObject); GameSession.Picks[0] = null; _picking = 0; _ready = 0f; Ask();
         }
     }
 }

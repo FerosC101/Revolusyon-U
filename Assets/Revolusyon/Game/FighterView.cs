@@ -1,3 +1,4 @@
+using System.Collections;
 using Revolusyon.Core;
 using UnityEngine;
 
@@ -13,6 +14,7 @@ namespace Revolusyon.Game
         [SerializeField] Animator _animator;
         [SerializeField, Tooltip("Metres one walk cycle covers, so the feet grip the ground.")] float _stride = .95f;
         [SerializeField, Tooltip("Face shape shown while attacking.")] string _attackFace = "Grin_Confident";
+        [SerializeField, Tooltip("Animator states shown one after another when this fighter is picked.")] string[] _entrance = new string[0];
         FighterState _state;
         Transform[] _bones; Quaternion[] _from; Vector3[] _fromPos;
         SkinnedMeshRenderer[] _faces;
@@ -21,6 +23,27 @@ namespace Revolusyon.Game
         public Animator Animator { get => _animator; set => _animator = value; }
         public float Stride { get => _stride; set => _stride = value; }
         public string AttackFace { get => _attackFace; set => _attackFace = value; }
+
+        public string[] Entrance { get => _entrance; set => _entrance = value; }
+
+        /// <summary>Plays the entrance, then the idle. For screens without a fight. Returns how many seconds the entrance takes.</summary>
+        public float Enter()
+        {
+            var lengths = new float[_entrance.Length]; float total = 0f;
+            for (int i = 0; i < lengths.Length; i++)
+            {
+                foreach (var c in _animator.runtimeAnimatorController.animationClips) if (c.name == _entrance[i]) lengths[i] = c.length;
+                total += lengths[i];
+            }
+            if (total > 0f) StartCoroutine(PlayEntrance(lengths));
+            return total;
+        }
+
+        IEnumerator PlayEntrance(float[] lengths)
+        {
+            for (int i = 0; i < lengths.Length; i++) { _animator.Play(_entrance[i], 0, 0f); yield return new WaitForSeconds(lengths[i]); }
+            _animator.Play("Idle", 0, 0f);
+        }
 
         public void Bind(FighterState state)
         {

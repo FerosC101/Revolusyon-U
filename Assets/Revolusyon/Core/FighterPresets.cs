@@ -41,18 +41,18 @@ namespace Revolusyon.Core
         };
 
         /// <summary>
-        /// Rides a bike, so she is wide and moves fast but jumps low. The robot arm hits hard and starts slowly.
-        /// Damage is her design sheet's number times ten.
+        /// Fights as Mecha Lola, the robot her e-bike folds into: the tallest, widest and slowest fighter, with a long reach and a low jump.
+        /// The bike itself only appears in her entrance. Damage is her design sheet's number times ten where the sheet has the move.
         /// </summary>
         public static FighterStats LolaVolta() => new FighterStats
         {
             Id = "lola-volta", DisplayName = "LOLA VOLTA",
-            WalkForward = 58, WalkBack = 34, JumpSpeed = 120, JumpDrift = 62, Width = 1200, StandHeight = 1700, CrouchHeight = 1350,
-            Light = new MoveData { Name = "Bumper Tap", Startup = 6, Active = 4, Recovery = 12, Damage = 50, ChipDamage = 5, Hitstun = 17, Blockstun = 11, HitStop = 5, Knockback = 60, Lunge = 10, BoxForward = 400, BoxWidth = 750, BoxBottom = 200, BoxHeight = 700 },
-            Heavy = new MoveData { Name = "Robo Slam", Startup = 24, Active = 5, Recovery = 28, Damage = 190, ChipDamage = 20, Hitstun = 30, Blockstun = 19, HitStop = 12, Knockback = 100, Lunge = 6, MeterGain = 16, BoxForward = 400, BoxWidth = 950, BoxBottom = 0, BoxHeight = 1700 },
-            CrouchLight = new MoveData { Name = "Tail Swing", Level = HitLevel.Low, Startup = 13, Active = 6, Recovery = 21, Damage = 90, ChipDamage = 9, Hitstun = 24, Blockstun = 14, HitStop = 7, Knockback = 80, BoxForward = 200, BoxWidth = 1150, BoxBottom = 0, BoxHeight = 500 },
-            Air = new MoveData { Name = "Falling Bike", Level = HitLevel.Overhead, Startup = 9, Active = 8, Recovery = 14, Damage = 100, ChipDamage = 10, Hitstun = 21, HitStop = 8, Knockback = 60, BoxForward = 0, BoxWidth = 1050, BoxBottom = 0, BoxHeight = 900 },
-            Special = new MoveData { Name = "High Voltage Wheel", Startup = 36, Active = 14, Recovery = 40, Damage = 360, ChipDamage = 55, Hitstun = 42, Blockstun = 24, HitStop = 16, Knockback = 140, MeterCost = 100, MeterGain = 0, BoxForward = 400, BoxWidth = 2900, BoxBottom = 0, BoxHeight = 800 }
+            WalkForward = 32, WalkBack = 24, JumpSpeed = 120, JumpDrift = 44, Width = 1200, StandHeight = 1800, CrouchHeight = 1700, // lower than she looks, so everyone can jump over her
+            Light = new MoveData { Name = "Mecha Punch", Startup = 9, Active = 4, Recovery = 15, Damage = 70, ChipDamage = 7, Hitstun = 20, Blockstun = 13, HitStop = 7, Knockback = 70, BoxForward = 400, BoxWidth = 1250, BoxBottom = 1200, BoxHeight = 450 },
+            Heavy = new MoveData { Name = "Mecha Slam", Startup = 24, Active = 5, Recovery = 28, Damage = 190, ChipDamage = 20, Hitstun = 30, Blockstun = 19, HitStop = 12, Knockback = 100, Lunge = 6, MeterGain = 16, BoxForward = 400, BoxWidth = 950, BoxBottom = 0, BoxHeight = 1700 },
+            CrouchLight = new MoveData { Name = "Mecha Sweep", Level = HitLevel.Low, Startup = 15, Active = 6, Recovery = 22, Damage = 90, ChipDamage = 9, Hitstun = 24, Blockstun = 14, HitStop = 7, Knockback = 80, BoxForward = 400, BoxWidth = 1200, BoxBottom = 0, BoxHeight = 700 },
+            Air = new MoveData { Name = "Mecha Drop", Level = HitLevel.Overhead, Startup = 9, Active = 8, Recovery = 14, Damage = 110, ChipDamage = 11, Hitstun = 21, HitStop = 8, Knockback = 60, BoxForward = 0, BoxWidth = 1000, BoxBottom = 0, BoxHeight = 1100 },
+            Special = new MoveData { Name = "High Voltage Wheel", Startup = 36, Active = 14, Recovery = 40, Damage = 360, ChipDamage = 55, Hitstun = 42, Blockstun = 24, HitStop = 16, Knockback = 140, MeterCost = 100, MeterGain = 0, BoxForward = 400, BoxWidth = 2600, BoxBottom = 0, BoxHeight = 800 }
         };
     }
 }

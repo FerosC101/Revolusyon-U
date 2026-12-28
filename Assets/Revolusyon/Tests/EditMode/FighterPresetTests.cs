@@ -74,14 +74,19 @@ namespace Revolusyon.Tests
             Assert.AreEqual(100, a.MeterCost); Assert.Less(a.Startup, b.Startup); Assert.Less(Reach(a), Reach(b));
         }
 
-        [Test] public void Lola_Volta_drives_fast_but_jumps_low()
+        [Test] public void Mecha_Lola_is_big_and_slow_and_jumps_low()
         {
             var lola = FighterPresets.LolaVolta();
             foreach (var other in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites() })
             {
-                Assert.Greater(lola.WalkForward, other.WalkForward); Assert.Less(JumpHeight(lola), JumpHeight(other)); Assert.Greater(lola.Width, other.Width);
-                foreach (MoveSlot slot in System.Enum.GetValues(typeof(MoveSlot))) Assert.Greater(Reach(lola.Move(slot)), lola.Width / 2, slot + " reaches past her own bike");
+                Assert.Less(lola.WalkForward, other.WalkForward); Assert.Greater(lola.StandHeight, other.StandHeight); Assert.Less(JumpHeight(lola), JumpHeight(other)); Assert.Greater(lola.Width, other.Width);
+                foreach (MoveSlot slot in System.Enum.GetValues(typeof(MoveSlot))) Assert.Greater(Reach(lola.Move(slot)), lola.Width / 2, slot + " reaches past her own body");
             }
+        }
+
+        [Test] public void Everyone_can_still_jump_over_Mecha_Lola()
+        {
+            foreach (var other in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites() }) Assert.Greater(JumpHeight(other), FighterPresets.LolaVolta().StandHeight * 6 / 10, other.DisplayName);
         }
 
         [Test] public void High_voltage_wheel_reaches_farthest_and_can_be_jumped()
