@@ -1,6 +1,6 @@
 # Revolusyon
 
-A one-on-one fighting game made with Unity. The fighters so far are SUGA-ROLL, BOY BAKAL, MARITES and LOLA VOLTA.
+A one-on-one fighting game made with Unity. The fighters so far are SUGA-ROLL, BOY BAKAL, MARITES, LOLA VOLTA and PROMPTITA.
 
 > **Status:** first version, not yet opened in Unity. The fight rules are tested; the scenes, controls and visuals are not.
 
@@ -54,7 +54,7 @@ dotnet run --project Tools/CoreTests
 
 ## Animations
 
-`export_sugaroll.py`, `export_boybakal.py`, `export_marites.py` and `export_lolavolta.py` in `Tools/Blender` make the FBX files. The key poses of the last three are in `boybakal_moves.py`, `marites_moves.py` and `lolavolta_moves.py`.
+`export_sugaroll.py`, `export_boybakal.py`, `export_marites.py`, `export_lolavolta.py` and `export_promptita.py` in `Tools/Blender` make the FBX files. The key poses of the last four are in `boybakal_moves.py`, `marites_moves.py`, `lolavolta_moves.py` and `promptita_moves.py`.
 
 BOY BAKAL has a clip for every move on his design sheet, but only these are playable so far: Pipe Jab (Light), Pile Driver (Heavy), Groundbreaker (crouch + Light), a falling Pile Driver (air) and Demolition Day (Special, needs a full meter). Block plays Pipe Guard. The others wait in his Animator for the rules they need: Heat, locks, sidesteps, throws, parry, roll, buffs and smoke.
 
@@ -63,3 +63,5 @@ MARITES also has a clip for every move on her sheet. Playable so far: Fan Slap (
 LOLA VOLTA fights as Mecha Lola, the robot her e-bike folds into. The bike only appears in character select: when she is picked she rides in, brakes and transforms, and the fight waits for that to finish. Playable so far: Mecha Punch (Light), Mecha Slam (Heavy), Mecha Sweep (crouch + Light), Mecha Drop (air) and High Voltage Wheel (Special, needs a full meter). Her clips on the bike are still in the FBX and her Animator but are not used in fights; the ones that share a name with a game state start with "Unused" there. Lightning, light beams and sparks are not made yet.
 
 If you built the project before she became a robot, delete `Assets/Revolusyon/Data/LolaVolta.asset` and run **Revolusyon > Rebuild Scenes and Materials**, because existing fighter data is kept.
+
+PROMPTITA has a clip for every move on her sheet. Playable so far: Phone Flash (Light), Heel Drop (Heavy), Low Swipe (crouch + Light), a falling heel (air) and Masterpiece (Special, needs a full meter), where her winged cat grows huge and dives. Block plays Firewall. The others wait in her Animator for their rules: generating, the winged cat, golden wall, Copy-Paste, Undo and Duplicate, the grab, parry, dodge, dash and slides. The cat, wall, pixels and pixel copy are part of her model and are hidden by scale until a clip shows them.

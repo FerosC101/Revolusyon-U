@@ -54,5 +54,16 @@ namespace Revolusyon.Core
             Air = new MoveData { Name = "Mecha Drop", Level = HitLevel.Overhead, Startup = 9, Active = 8, Recovery = 14, Damage = 110, ChipDamage = 11, Hitstun = 21, HitStop = 8, Knockback = 60, BoxForward = 0, BoxWidth = 1000, BoxBottom = 0, BoxHeight = 1100 },
             Special = new MoveData { Name = "High Voltage Wheel", Startup = 36, Active = 14, Recovery = 40, Damage = 360, ChipDamage = 55, Hitstun = 42, Blockstun = 24, HitStop = 16, Knockback = 140, MeterCost = 100, MeterGain = 0, BoxForward = 400, BoxWidth = 2600, BoxBottom = 0, BoxHeight = 800 }
         };
+
+        public static FighterStats Promptita() => new FighterStats
+        {
+            Id = "promptita", DisplayName = "PROMPTITA",
+            WalkForward = 44, WalkBack = 42, JumpSpeed = 148, JumpDrift = 50, Width = 680, StandHeight = 1650, CrouchHeight = 1450,
+            Light = new MoveData { Name = "Phone Flash", Startup = 5, Active = 3, Recovery = 10, Damage = 40, ChipDamage = 4, Hitstun = 16, Blockstun = 10, HitStop = 4, Knockback = 45, BoxWidth = 660, BoxBottom = 1000, BoxHeight = 550 },
+            Heavy = new MoveData { Name = "Heel Drop", Startup = 21, Active = 4, Recovery = 26, Damage = 170, ChipDamage = 18, Hitstun = 28, Blockstun = 18, HitStop = 11, Knockback = 90, Lunge = 6, MeterGain = 15, BoxWidth = 600, BoxBottom = 0, BoxHeight = 1700 },
+            CrouchLight = new MoveData { Name = "Low Swipe", Level = HitLevel.Low, Startup = 7, Active = 4, Recovery = 13, Damage = 40, ChipDamage = 4, Hitstun = 17, Blockstun = 10, HitStop = 4, Knockback = 45, BoxWidth = 500, BoxBottom = 0, BoxHeight = 800 },
+            Air = new MoveData { Name = "Falling Heel", Level = HitLevel.Overhead, Startup = 8, Active = 7, Recovery = 12, Damage = 80, ChipDamage = 8, Hitstun = 20, HitStop = 7, Knockback = 50, BoxForward = 150, BoxWidth = 700, BoxBottom = 0, BoxHeight = 900 },
+            Special = new MoveData { Name = "Masterpiece", Startup = 42, Active = 12, Recovery = 42, Damage = 360, ChipDamage = 55, Hitstun = 42, Blockstun = 24, HitStop = 16, Knockback = 140, MeterCost = 100, MeterGain = 0, BoxWidth = 2300, BoxBottom = 0, BoxHeight = 1900 }
+        };
     }
 }

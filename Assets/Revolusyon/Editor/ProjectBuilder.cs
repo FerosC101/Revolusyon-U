@@ -68,6 +68,12 @@ namespace Revolusyon.EditorTools
                     ["Idle"] = "MechaIdle", ["WalkForward"] = "MechaWalk", ["WalkBack"] = "MechaWalkBack", ["Crouch"] = "MechaCrouch", ["Jump"] = "MechaJump", ["Block"] = "MechaBlock", ["BlockCrouch"] = "MechaBlockCrouch",
                     ["Light"] = "MechaPunch", ["Heavy"] = "MechaSlam", ["CrouchLight"] = "MechaSweep", ["Air"] = "MechaDrop", ["Special"] = "MechaWheel", ["Hit"] = "MechaHit", ["KnockedOut"] = "MechaKnockedOut", ["Victory"] = "MechaVictory"
                 }
+            },
+            new FighterSource
+            {
+                Folder = "Promptita", Prefix = "PR_", Stats = FighterPresets.Promptita, Accent = new Color(.15f, .85f, .8f), Stride = .58f, AttackFace = "Grin_Confident",
+                Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Glow", "T_Glow", 1f) }, // Glow: the screen and everything her phone makes
+                Moves = { ["Light"] = "PhoneFlash", ["Heavy"] = "HeelDrop", ["CrouchLight"] = "LowSwipe", ["Special"] = "Masterpiece" }
             }
         };
 
