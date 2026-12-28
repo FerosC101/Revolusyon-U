@@ -48,6 +48,12 @@ namespace Revolusyon.EditorTools
                 Folder = "BoyBakal", Prefix = "BB_", Stats = FighterPresets.BoyBakal, Accent = new Color(1f, .45f, .12f), Stride = 1.07f, AttackFace = "Rage",
                 Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Props", "T_Props", .34f) },
                 Moves = { ["Light"] = "PipeJab", ["Heavy"] = "PileDriver", ["CrouchLight"] = "Groundbreaker", ["Special"] = "DemolitionDay" }
+            },
+            new FighterSource
+            {
+                Folder = "Marites", Prefix = "MT_", Stats = FighterPresets.Marites, Accent = new Color(.72f, .42f, .95f), Stride = .66f, AttackFace = "Rage",
+                Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Props", "T_Props", .34f) },
+                Moves = { ["Light"] = "FanSlap", ["Heavy"] = "WashboardSlam", ["CrouchLight"] = "SoapSpill", ["Special"] = "LaundryDay" }
             }
         };
 

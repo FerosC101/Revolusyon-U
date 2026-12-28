@@ -1,6 +1,6 @@
 # Revolusyon
 
-A one-on-one fighting game made with Unity. The fighters so far are SUGA-ROLL and BOY BAKAL.
+A one-on-one fighting game made with Unity. The fighters so far are SUGA-ROLL, BOY BAKAL and MARITES.
 
 > **Status:** first version, not yet opened in Unity. The fight rules are tested; the scenes, controls and visuals are not.
 
@@ -54,6 +54,8 @@ dotnet run --project Tools/CoreTests
 
 ## Animations
 
-`Tools/Blender/export_sugaroll.py` and `export_boybakal.py` make the FBX files. BOY BAKAL's key poses are in `boybakal_moves.py`.
+`export_sugaroll.py`, `export_boybakal.py` and `export_marites.py` in `Tools/Blender` make the FBX files. The key poses of the last two are in `boybakal_moves.py` and `marites_moves.py`.
 
 BOY BAKAL has a clip for every move on his design sheet, but only these are playable so far: Pipe Jab (Light), Pile Driver (Heavy), Groundbreaker (crouch + Light), a falling Pile Driver (air) and Demolition Day (Special, needs a full meter). Block plays Pipe Guard. The others wait in his Animator for the rules they need: Heat, locks, sidesteps, throws, parry, roll, buffs and smoke.
+
+MARITES also has a clip for every move on her sheet. Playable so far: Fan Slap (Light), Washboard Slam (Heavy), Soap Spill (crouch + Light), a falling washboard (air) and Laundry Day (Special, needs a full meter). Block plays Washboard Guard. The others wait in her Animator for their rules: Rumors, locks, sidesteps, throws, parry, dodge and the soap on the floor.

@@ -24,5 +24,20 @@ namespace Revolusyon.Core
             Air = new MoveData { Name = "Falling Pile Driver", Level = HitLevel.Overhead, Startup = 10, Active = 8, Recovery = 14, Damage = 110, ChipDamage = 11, Hitstun = 22, HitStop = 8, Knockback = 60, BoxForward = 150, BoxWidth = 1000, BoxBottom = 0, BoxHeight = 1000 },
             Special = new MoveData { Name = "Demolition Day", Startup = 40, Active = 10, Recovery = 44, Damage = 400, ChipDamage = 60, Hitstun = 44, Blockstun = 26, HitStop = 18, Knockback = 150, Lunge = 12, MeterCost = 100, MeterGain = 0, BoxForward = 200, BoxWidth = 2200, BoxBottom = 0, BoxHeight = 1700 }
         };
+
+        /// <summary>
+        /// Quick feet and a very quick fan slap that does little damage; the washboard is slow and heavy.
+        /// Damage is her design sheet's number times ten.
+        /// </summary>
+        public static FighterStats Marites() => new FighterStats
+        {
+            Id = "marites", DisplayName = "MARITES",
+            WalkForward = 52, WalkBack = 40, JumpSpeed = 145, JumpDrift = 58, Width = 680, StandHeight = 1650, CrouchHeight = 1200,
+            Light = new MoveData { Name = "Fan Slap", Startup = 4, Active = 3, Recovery = 9, Damage = 40, ChipDamage = 4, Hitstun = 15, Blockstun = 10, HitStop = 4, Knockback = 40, BoxWidth = 720, BoxBottom = 1050, BoxHeight = 400 },
+            Heavy = new MoveData { Name = "Washboard Slam", Startup = 20, Active = 4, Recovery = 25, Damage = 170, ChipDamage = 18, Hitstun = 28, Blockstun = 18, HitStop = 11, Knockback = 95, Lunge = 9, MeterGain = 15, BoxWidth = 850, BoxBottom = 0, BoxHeight = 1700 },
+            CrouchLight = new MoveData { Name = "Soap Spill", Level = HitLevel.Low, Startup = 9, Active = 5, Recovery = 18, Damage = 50, ChipDamage = 5, Hitstun = 20, Blockstun = 12, HitStop = 5, Knockback = 50, BoxWidth = 1000, BoxBottom = 0, BoxHeight = 300 },
+            Air = new MoveData { Name = "Falling Washboard", Level = HitLevel.Overhead, Startup = 8, Active = 7, Recovery = 12, Damage = 90, ChipDamage = 9, Hitstun = 20, HitStop = 7, Knockback = 50, BoxForward = 150, BoxWidth = 850, BoxBottom = 0, BoxHeight = 1000 },
+            Special = new MoveData { Name = "Laundry Day", Startup = 18, Active = 12, Recovery = 36, Damage = 380, ChipDamage = 50, Hitstun = 40, Blockstun = 22, HitStop = 14, Knockback = 130, Lunge = 34, MeterCost = 100, MeterGain = 0, BoxWidth = 850, BoxBottom = 0, BoxHeight = 1700 }
+        };
     }
 }

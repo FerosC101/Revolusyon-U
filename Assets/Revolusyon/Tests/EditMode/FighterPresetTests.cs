@@ -20,7 +20,7 @@ namespace Revolusyon.Tests
 
         [Test] public void Every_preset_is_valid()
         {
-            foreach (var f in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal() }) Assert.AreEqual(0, f.Problems().Count, string.Join(" ", f.Problems()));
+            foreach (var f in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites() }) Assert.AreEqual(0, f.Problems().Count, string.Join(" ", f.Problems()));
         }
 
         [Test] public void Boy_Bakal_hits_harder_and_farther_but_is_slower()
@@ -54,6 +54,24 @@ namespace Revolusyon.Tests
                 for (int i = 0; i < 60; i++) s.Step(Buttons.Down, jump && i > 5 && i < 9 ? Buttons.Up : N);
                 Assert.AreEqual(jump ? 1000 : 880, s.Fighters[1].Health);
             }
+        }
+
+        [Test] public void Marites_slaps_first_but_softly()
+        {
+            var marites = FighterPresets.Marites();
+            foreach (var other in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal() })
+            {
+                Assert.Less(marites.Light.Startup, other.Light.Startup); Assert.Less(marites.Light.Damage, other.Light.Damage); Assert.Greater(marites.WalkForward, other.WalkForward);
+                var s = Fight(marites, other, 900); s.Step(Buttons.Light, Buttons.Light);
+                for (int i = 0; i < 40; i++) s.Step(N, N);
+                Assert.AreEqual(1000, s.Fighters[0].Health); Assert.AreEqual(960, s.Fighters[1].Health);
+            }
+        }
+
+        [Test] public void Laundry_day_is_quicker_and_shorter_than_demolition_day()
+        {
+            var a = FighterPresets.Marites().Special; var b = FighterPresets.BoyBakal().Special;
+            Assert.AreEqual(100, a.MeterCost); Assert.Less(a.Startup, b.Startup); Assert.Less(Reach(a), Reach(b));
         }
 
         [Test] public void Demolition_day_needs_a_full_meter()
