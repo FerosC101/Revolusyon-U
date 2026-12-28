@@ -65,5 +65,20 @@ namespace Revolusyon.Core
             Air = new MoveData { Name = "Falling Heel", Level = HitLevel.Overhead, Startup = 8, Active = 7, Recovery = 12, Damage = 80, ChipDamage = 8, Hitstun = 20, HitStop = 7, Knockback = 50, BoxForward = 150, BoxWidth = 700, BoxBottom = 0, BoxHeight = 900 },
             Special = new MoveData { Name = "Masterpiece", Startup = 42, Active = 12, Recovery = 42, Damage = 360, ChipDamage = 55, Hitstun = 42, Blockstun = 24, HitStop = 16, Knockback = 140, MeterCost = 100, MeterGain = 0, BoxWidth = 2300, BoxBottom = 0, BoxHeight = 1900 }
         };
+
+        /// <summary>
+        /// Heavy, slow and hard to miss: a lazy slap, a belly flop with his whole weight behind it, and a very wide karaoke note.
+        /// Damage is his design sheet's number times ten where the sheet has the move.
+        /// </summary>
+        public static FighterStats TomasTagay() => new FighterStats
+        {
+            Id = "tomas-tagay", DisplayName = "TOMAS TAGAY",
+            WalkForward = 35, WalkBack = 28, JumpSpeed = 124, JumpDrift = 46, Width = 860, StandHeight = 1700, CrouchHeight = 1300,
+            Light = new MoveData { Name = "Lazy Backhand", Startup = 6, Active = 3, Recovery = 11, Damage = 50, ChipDamage = 5, Hitstun = 17, Blockstun = 11, HitStop = 5, Knockback = 50, BoxWidth = 640, BoxBottom = 1050, BoxHeight = 450 },
+            Heavy = new MoveData { Name = "Belly Flop", Startup = 26, Active = 5, Recovery = 32, Damage = 200, ChipDamage = 20, Hitstun = 30, Blockstun = 19, HitStop = 13, Knockback = 105, Lunge = 9, MeterGain = 16, BoxWidth = 800, BoxBottom = 0, BoxHeight = 1100 },
+            CrouchLight = new MoveData { Name = "Clog Kick", Level = HitLevel.Low, Startup = 9, Active = 4, Recovery = 15, Damage = 50, ChipDamage = 5, Hitstun = 18, Blockstun = 11, HitStop = 5, Knockback = 50, BoxWidth = 450, BoxBottom = 0, BoxHeight = 500 },
+            Air = new MoveData { Name = "Falling Belly", Level = HitLevel.Overhead, Startup = 9, Active = 8, Recovery = 14, Damage = 100, ChipDamage = 10, Hitstun = 21, HitStop = 8, Knockback = 55, BoxForward = 100, BoxWidth = 850, BoxBottom = 0, BoxHeight = 1000 },
+            Special = new MoveData { Name = "Karaoke Night", Startup = 38, Active = 16, Recovery = 40, Damage = 340, ChipDamage = 50, Hitstun = 42, Blockstun = 24, HitStop = 14, Knockback = 140, MeterCost = 100, MeterGain = 0, BoxWidth = 2100, BoxBottom = 0, BoxHeight = 1900 }
+        };
     }
 }

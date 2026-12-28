@@ -74,6 +74,12 @@ namespace Revolusyon.EditorTools
                 Folder = "Promptita", Prefix = "PR_", Stats = FighterPresets.Promptita, Accent = new Color(.15f, .85f, .8f), Stride = .58f, AttackFace = "Grin_Confident",
                 Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Glow", "T_Glow", 1f) }, // Glow: the screen and everything her phone makes
                 Moves = { ["Light"] = "PhoneFlash", ["Heavy"] = "HeelDrop", ["CrouchLight"] = "LowSwipe", ["Special"] = "Masterpiece" }
+            },
+            new FighterSource
+            {
+                Folder = "TomasTagay", Prefix = "TT_", Stats = FighterPresets.TomasTagay, Accent = new Color(.92f, .62f, .16f), Stride = .65f, AttackFace = "Rage",
+                Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Props", "T_Props", .34f), ("Glow", "T_Glow", 1f) }, // Glow: the song, the beer and the foam
+                Moves = { ["Light"] = "LazyBackhand", ["Heavy"] = "BellyFlop", ["CrouchLight"] = "ClogKick", ["Special"] = "KaraokeNight" }
             }
         };
 

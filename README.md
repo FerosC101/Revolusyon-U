@@ -1,6 +1,6 @@
 # Revolusyon
 
-A one-on-one fighting game made with Unity. The fighters so far are SUGA-ROLL, BOY BAKAL, MARITES, LOLA VOLTA and PROMPTITA.
+A one-on-one fighting game made with Unity. The fighters so far are SUGA-ROLL, BOY BAKAL, MARITES, LOLA VOLTA, PROMPTITA and TOMAS TAGAY.
 
 > **Status:** first version, not yet opened in Unity. The fight rules are tested; the scenes, controls and visuals are not.
 
@@ -54,7 +54,7 @@ dotnet run --project Tools/CoreTests
 
 ## Animations
 
-`export_sugaroll.py`, `export_boybakal.py`, `export_marites.py`, `export_lolavolta.py` and `export_promptita.py` in `Tools/Blender` make the FBX files. The key poses of the last four are in `boybakal_moves.py`, `marites_moves.py`, `lolavolta_moves.py` and `promptita_moves.py`.
+`export_sugaroll.py`, `export_boybakal.py`, `export_marites.py`, `export_lolavolta.py`, `export_promptita.py` and `export_tomas.py` in `Tools/Blender` make the FBX files. The key poses of the last five are in `boybakal_moves.py`, `marites_moves.py`, `lolavolta_moves.py`, `promptita_moves.py` and `tomas_moves.py`.
 
 BOY BAKAL has a clip for every move on his design sheet, but only these are playable so far: Pipe Jab (Light), Pile Driver (Heavy), Groundbreaker (crouch + Light), a falling Pile Driver (air) and Demolition Day (Special, needs a full meter). Block plays Pipe Guard. The others wait in his Animator for the rules they need: Heat, locks, sidesteps, throws, parry, roll, buffs and smoke.
 
@@ -65,3 +65,5 @@ LOLA VOLTA fights as Mecha Lola, the robot her e-bike folds into. The bike only 
 If you built the project before she became a robot, delete `Assets/Revolusyon/Data/LolaVolta.asset` and run **Revolusyon > Rebuild Scenes and Materials**, because existing fighter data is kept.
 
 PROMPTITA has a clip for every move on her sheet. Playable so far: Phone Flash (Light), Heel Drop (Heavy), Low Swipe (crouch + Light), a falling heel (air) and Masterpiece (Special, needs a full meter), where her winged cat grows huge and dives. Block plays Firewall. The others wait in her Animator for their rules: generating, the winged cat, golden wall, Copy-Paste, Undo and Duplicate, the grab, parry, dodge, dash and slides. The cat, wall, pixels and pixel copy are part of her model and are hidden by scale until a clip shows them.
+
+TOMAS TAGAY has a clip for every move on his sheet. Playable so far: Lazy Backhand (Light), Belly Flop (Heavy), Clog Kick (crouch + Light), a falling belly (air) and Karaoke Night (Special, needs a full meter), a terrible high note that fills most of the screen. Block plays Chair Guard. The others wait in his Animator for their rules: the drink, beer spray, flying chair, Fake Nap, Chair Swing and Last Round, the grabs, parry, dodge, chair slide and stumbles, and sitting down on his chair (Hold). His chair, bottle, towel whip, microphone, sound rings, beer and pile of chairs are part of his model and are hidden by scale when a clip does not use them.
