@@ -1,0 +1,66 @@
+using NUnit.Framework;
+using Revolusyon.Core;
+
+namespace Revolusyon.Tests
+{
+    /// <summary>Each fighter's numbers must be safe to fight with and match how the fighter is meant to feel.</summary>
+    public class FighterPresetTests
+    {
+        const Buttons N = Buttons.None;
+
+        static MatchSim Fight(FighterStats a, FighterStats b, int gap)
+        {
+            var s = new MatchSim(new MatchConfig { StartGap = gap }, a, b);
+            while (s.Phase == MatchPhase.Intro) s.Step(N, N);
+            return s;
+        }
+
+        static int Reach(MoveData m) => m.BoxForward + m.BoxWidth;
+        static int JumpHeight(FighterStats f) => f.JumpSpeed * f.JumpSpeed / (2 * f.Gravity);
+
+        [Test] public void Every_preset_is_valid()
+        {
+            foreach (var f in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal() }) Assert.AreEqual(0, f.Problems().Count, string.Join(" ", f.Problems()));
+        }
+
+        [Test] public void Boy_Bakal_hits_harder_and_farther_but_is_slower()
+        {
+            var suga = FighterPresets.SugaRoll(); var boy = FighterPresets.BoyBakal();
+            foreach (MoveSlot slot in System.Enum.GetValues(typeof(MoveSlot)))
+            {
+                var a = boy.Move(slot); var b = suga.Move(slot);
+                Assert.Greater(a.Damage, b.Damage, slot + " damage"); Assert.Greater(Reach(a), Reach(b), slot + " reach"); Assert.Greater(a.Startup, b.Startup, slot + " start-up");
+            }
+            Assert.Less(boy.WalkForward, suga.WalkForward); Assert.Less(JumpHeight(boy), JumpHeight(suga));
+        }
+
+        [Test] public void Pipe_jab_wins_at_range_and_loses_up_close()
+        {
+            var far = Fight(FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), 1450); far.Step(Buttons.Light, Buttons.Light);
+            for (int i = 0; i < 40; i++) far.Step(N, N);
+            Assert.AreEqual(940, far.Fighters[0].Health); Assert.AreEqual(1000, far.Fighters[1].Health);
+
+            var close = Fight(FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), 900); close.Step(Buttons.Light, Buttons.Light);
+            for (int i = 0; i < 40; i++) close.Step(N, N);
+            Assert.AreEqual(1000, close.Fighters[0].Health); Assert.AreEqual(950, close.Fighters[1].Health);
+        }
+
+        [Test] public void Groundbreaker_can_be_jumped()
+        {
+            foreach (bool jump in new[] { false, true })
+            {
+                var s = Fight(FighterPresets.BoyBakal(), FighterPresets.SugaRoll(), 1500);
+                s.Step(Buttons.Down | Buttons.Light, N);
+                for (int i = 0; i < 60; i++) s.Step(Buttons.Down, jump && i > 5 && i < 9 ? Buttons.Up : N);
+                Assert.AreEqual(jump ? 1000 : 880, s.Fighters[1].Health);
+            }
+        }
+
+        [Test] public void Demolition_day_needs_a_full_meter()
+        {
+            var s = Fight(FighterPresets.BoyBakal(), FighterPresets.SugaRoll(), 1500);
+            s.Step(Buttons.Special, N); s.Step(N, N);
+            Assert.IsFalse(s.Fighters[0].Attacking);
+        }
+    }
+}

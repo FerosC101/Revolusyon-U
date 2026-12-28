@@ -8,11 +8,11 @@ namespace Revolusyon.EditorTools
     sealed class FighterModelImporter : AssetPostprocessor
     {
         const string Folder = "Assets/Revolusyon/Art/";
-        static readonly string[] Looping = { "Idle", "WalkForward", "WalkBack", "Crouch", "Victory" };
+        static readonly string[] Looping = { "Idle", "WalkForward", "WalkBack", "Crouch", "Victory", "Hold" };
 
         bool Mine => assetPath.StartsWith(Folder, StringComparison.Ordinal) && assetPath.EndsWith(".fbx", StringComparison.OrdinalIgnoreCase);
 
-        public override uint GetVersion() => 1;
+        public override uint GetVersion() => 2;
 
         void OnPreprocessModel()
         {

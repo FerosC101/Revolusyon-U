@@ -11,12 +11,16 @@ namespace Revolusyon.Game
         const float BlendTime = .07f;
 
         [SerializeField] Animator _animator;
+        [SerializeField, Tooltip("Metres one walk cycle covers, so the feet grip the ground.")] float _stride = .95f;
+        [SerializeField, Tooltip("Face shape shown while attacking.")] string _attackFace = "Grin_Confident";
         FighterState _state;
         Transform[] _bones; Quaternion[] _from; Vector3[] _fromPos;
         SkinnedMeshRenderer[] _faces;
         string _clip, _expression; float _blend = 1f, _clock, _drawnX, _drawnY, _lastX, _lastY, _targetX, _targetY;
 
         public Animator Animator { get => _animator; set => _animator = value; }
+        public float Stride { get => _stride; set => _stride = value; }
+        public string AttackFace { get => _attackFace; set => _attackFace = value; }
 
         public void Bind(FighterState state)
         {
@@ -38,14 +42,14 @@ namespace Revolusyon.Game
             _clock += Time.deltaTime;
             _drawnX = Mathf.Lerp(_lastX, _targetX, fraction); _drawnY = Mathf.Lerp(_lastY, _targetY, fraction);
             transform.position = new Vector3(_drawnX, _drawnY, 0f);
-            // Mirrored rather than turned, so his chest faces the camera on both sides.
+            // Mirrored rather than turned, so the chest faces the camera on both sides.
             transform.localScale = new Vector3(_state.Facing, 1f, 1f);
 
             float step = _state.ActionStep; string clip; float t;
             switch (_state.Action)
             {
-                case FighterAction.WalkForward: clip = "WalkForward"; t = Loop(step, 20); break; // one step cycle covers about 0.95 m, so the feet grip the ground
-                case FighterAction.WalkBack: clip = "WalkBack"; t = Loop(step, 26); break;
+                case FighterAction.WalkForward: clip = "WalkForward"; t = Loop(step, _stride * 1000f / _state.Stats.WalkForward); break;
+                case FighterAction.WalkBack: clip = "WalkBack"; t = Loop(step, _stride * 1000f / _state.Stats.WalkBack); break;
                 case FighterAction.Crouch: clip = "Crouch"; t = Loop(step, 80); break;
                 case FighterAction.Jump: clip = "Jump"; t = JumpTime(); break;
                 case FighterAction.Block: case FighterAction.Blockstun: clip = _state.Crouching ? "BlockCrouch" : "Block"; t = 0f; break;
@@ -88,7 +92,7 @@ namespace Revolusyon.Game
             string want = null;
             switch (_state.Action)
             {
-                case FighterAction.Attack: want = _state.MoveSlot == MoveSlot.Special ? "Rage" : "Grin_Confident"; break;
+                case FighterAction.Attack: want = _state.MoveSlot == MoveSlot.Special ? "Rage" : _attackFace; break;
                 case FighterAction.Hitstun: case FighterAction.KnockedOut: want = "Pain"; break;
                 case FighterAction.Victory: want = "Grin_Confident"; break;
                 default: if (_state.Health * 4 < _state.Stats.MaxHealth) want = "Grin_Desperate"; break;

@@ -1,6 +1,6 @@
 # Revolusyon
 
-A one-on-one fighting game made with Unity. The first fighter is SUGA-ROLL.
+A one-on-one fighting game made with Unity. The fighters so far are SUGA-ROLL and BOY BAKAL.
 
 > **Status:** first version, not yet opened in Unity. The fight rules are tested; the scenes, controls and visuals are not.
 
@@ -38,9 +38,9 @@ Sound and effects can listen to `FightRunner.Happened`.
 
 ## Add a fighter
 
-1. Put the FBX in `Art/<Name>/`. It needs clips named like SUGA-ROLL's: Idle, WalkForward, WalkBack, Crouch, Jump, Block, BlockCrouch, Light, Heavy, CrouchLight, Air, Special, Hit, KnockedOut, Victory. Attack clips strike between 40% and 60% of their length; the game stretches them to fit each move's numbers.
-2. Copy SUGA-ROLL's prefab and Animator Controller, then swap in the new model and clips.
-3. **Create > Revolusyon > Fighter**, set the numbers and the prefab, and add it to `Data/Roster`. No new code.
+1. Put the FBX in `Art/<Name>/<Name>.fbx` and its paintings in `Art/<Name>/Textures/`. It needs clips for: Idle, WalkForward, WalkBack, Crouch, Jump, Block, BlockCrouch, Light, Heavy, CrouchLight, Air, Special, Hit, KnockedOut, Victory. Attack clips strike between 40% and 60% of their length; the game stretches them to fit each move's numbers.
+2. Add starting numbers to `Core/FighterPresets.cs` and an entry to `Cast` in `Editor/ProjectBuilder.cs`. A clip with its own name, like BOY BAKAL's PipeJab, is matched to a slot there.
+3. Run **Revolusyon > Rebuild Scenes and Materials**. The fighter gets a prefab, a data file in `Data` and a place on the roster. Tune the numbers in the data file.
 
 Times are in steps (60 = 1 second) and distances in millimetres.
 
@@ -52,4 +52,8 @@ In Unity: **Window > General > Test Runner**. The fight rules can also be tested
 dotnet run --project Tools/CoreTests
 ```
 
-SUGA-ROLL's animations are placeholders made by `Tools/Blender/export_sugaroll.py`.
+## Animations
+
+`Tools/Blender/export_sugaroll.py` and `export_boybakal.py` make the FBX files. BOY BAKAL's key poses are in `boybakal_moves.py`.
+
+BOY BAKAL has a clip for every move on his design sheet, but only these are playable so far: Pipe Jab (Light), Pile Driver (Heavy), Groundbreaker (crouch + Light), a falling Pile Driver (air) and Demolition Day (Special, needs a full meter). Block plays Pipe Guard. The others wait in his Animator for the rules they need: Heat, locks, sidesteps, throws, parry, roll, buffs and smoke.

@@ -14,13 +14,42 @@ using UnityEngine.Rendering.Universal;
 namespace Revolusyon.EditorTools
 {
     /// <summary>
-    /// Makes the materials, SUGA-ROLL's prefab and data, and the four scenes. Runs by itself the first time the project opens.
+    /// Makes the materials, every fighter's prefab and data, and the four scenes. Runs by itself the first time the project opens.
     /// Fighter data that already exists is kept, so your tuning is never overwritten.
     /// </summary>
     public static class ProjectBuilder
     {
-        const string Root = "Assets/Revolusyon", Art = Root + "/Art/SugaRoll", Data = Root + "/Data", SceneFolder = Root + "/Scenes", Settings = Root + "/Settings";
+        const string Root = "Assets/Revolusyon", Art = Root + "/Art", Data = Root + "/Data", SceneFolder = Root + "/Scenes", Settings = Root + "/Settings";
         static readonly string[] Clips = { "Idle", "WalkForward", "WalkBack", "Crouch", "Jump", "Block", "BlockCrouch", "Light", "Heavy", "CrouchLight", "Air", "Special", "Hit", "KnockedOut", "Victory" };
+
+        /// <summary>Everything the builder needs to turn one FBX into a playable fighter. Add a fighter by adding a line to Cast.</summary>
+        sealed class FighterSource
+        {
+            public string Folder;                      // under Art, and the name of the FBX
+            public string Prefix;                      // of the material names inside the FBX
+            public (string Material, string Texture, float Glow)[] Paints;
+            public Func<FighterStats> Stats;
+            public Color Accent;
+            public float Stride;                       // metres one walk cycle covers
+            public string AttackFace;
+            /// <summary>Which clip each game state plays, where the clip has its own name. Clips not used by any state are added under their own name, ready for later moves.</summary>
+            public Dictionary<string, string> Moves = new Dictionary<string, string>();
+        }
+
+        static readonly FighterSource[] Cast =
+        {
+            new FighterSource
+            {
+                Folder = "SugaRoll", Prefix = "SR_", Stats = FighterPresets.SugaRoll, Accent = new Color(1f, .72f, .2f), Stride = .95f, AttackFace = "Grin_Confident",
+                Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Props", "T_Props", .34f), ("Hair", "T_Hair", .34f), ("PhoneScreen", "T_Screen", 1.15f) }
+            },
+            new FighterSource
+            {
+                Folder = "BoyBakal", Prefix = "BB_", Stats = FighterPresets.BoyBakal, Accent = new Color(1f, .45f, .12f), Stride = 1.07f, AttackFace = "Rage",
+                Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Props", "T_Props", .34f) },
+                Moves = { ["Light"] = "PipeJab", ["Heavy"] = "PileDriver", ["CrouchLight"] = "Groundbreaker", ["Special"] = "DemolitionDay" }
+            }
+        };
 
         [InitializeOnLoadMethod]
         static void FirstOpen()
@@ -32,16 +61,16 @@ namespace Revolusyon.EditorTools
         [MenuItem("Revolusyon/Rebuild Scenes and Materials")]
         static void Rebuild()
         {
-            if (EditorUtility.DisplayDialog("Rebuild", "This replaces the four scenes, SUGA-ROLL's prefab and his materials. Fighter data is kept.", "Rebuild", "Cancel")) Build();
+            if (EditorUtility.DisplayDialog("Rebuild", "This replaces the four scenes, the fighters' prefabs and their materials. Fighter data is kept.", "Rebuild", "Cancel")) Build();
         }
 
         /// <summary>Also the entry point for command-line builds: -executeMethod Revolusyon.EditorTools.ProjectBuilder.Build</summary>
         public static void Build()
         {
-            foreach (var f in new[] { Data, SceneFolder, Settings, Art + "/Materials" }) Directory.CreateDirectory(f);
+            foreach (var f in new[] { Data, SceneFolder, Settings }.Concat(Cast.Select(c => $"{Art}/{c.Folder}/Materials"))) Directory.CreateDirectory(f);
             AssetDatabase.Refresh();
             ConfigureProject();
-            var roster = BuildRoster(BuildSugaRoll());
+            var roster = BuildRoster(Cast.Select(BuildFighter).ToArray());
             BuildScenes(roster);
             AssetDatabase.SaveAssets();
             Debug.Log("Revolusyon: project built. Open " + SceneFolder + "/MainMenu.unity and press Play.");
@@ -85,10 +114,10 @@ namespace Revolusyon.EditorTools
         }
 
         /// <summary>Mostly the painting itself, with a little scene light on top. This is what keeps the hand-painted look.</summary>
-        static Material Paint(string name, string texture, float glow = .34f)
+        static Material Paint(string folder, string name, string texture, float glow)
         {
-            var m = Mat($"{Art}/Materials/{name}.mat", "Universal Render Pipeline/Lit");
-            var t = AssetDatabase.LoadAssetAtPath<Texture2D>($"{Art}/Textures/{texture}.png"); if (t == null) throw new FileNotFoundException("Missing texture " + texture);
+            var m = Mat($"{folder}/Materials/{name}.mat", "Universal Render Pipeline/Lit");
+            var t = AssetDatabase.LoadAssetAtPath<Texture2D>($"{folder}/Textures/{texture}.png"); if (t == null) throw new FileNotFoundException($"Missing texture {folder}/Textures/{texture}.png");
             m.SetTexture("_BaseMap", t); m.SetColor("_BaseColor", new Color(.8f, .8f, .8f)); m.SetFloat("_Smoothness", .12f); m.SetFloat("_Metallic", 0f);
             m.SetTexture("_EmissionMap", t); m.SetColor("_EmissionColor", new Color(glow, glow, glow)); m.EnableKeyword("_EMISSION"); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
             m.SetFloat("_Cull", (float)CullMode.Back);
@@ -97,52 +126,45 @@ namespace Revolusyon.EditorTools
 
         static Material Flat(string path, string shader, Color c) { var m = Mat(path, shader); m.SetColor("_BaseColor", c); if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", .1f); return m; }
 
-        // ---------------------------------------------------------------- SUGA-ROLL
-        static FighterDefinition BuildSugaRoll()
+        // ---------------------------------------------------------------- fighters
+        static FighterDefinition BuildFighter(FighterSource source)
         {
-            string fbx = Art + "/SugaRoll.fbx";
-            var materials = new Dictionary<string, Material>
-            {
-                ["SR_Skin"] = Paint("SR_Skin", "T_Skin"), ["SR_Cloth"] = Paint("SR_Cloth", "T_Cloth"), ["SR_Props"] = Paint("SR_Props", "T_Props"),
-                ["SR_Hair"] = Paint("SR_Hair", "T_Hair"), ["SR_PhoneScreen"] = Paint("SR_PhoneScreen", "T_Screen", 1.15f),
-                ["SR_Ink"] = Flat(Art + "/Materials/SR_Ink.mat", "Universal Render Pipeline/Unlit", new Color(.035f, .03f, .035f))
-            };
+            string folder = $"{Art}/{source.Folder}", fbx = $"{folder}/{source.Folder}.fbx";
+            var materials = source.Paints.ToDictionary(p => source.Prefix + p.Material, p => Paint(folder, source.Prefix + p.Material, p.Texture, p.Glow));
+            string inkName = source.Prefix + "Ink"; var ink = materials[inkName] = Flat($"{folder}/Materials/{inkName}.mat", "Universal Render Pipeline/Unlit", new Color(.035f, .03f, .035f));
 
             var clips = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<AnimationClip>().Where(c => !c.name.StartsWith("__preview__", StringComparison.Ordinal)).ToDictionary(c => c.name);
-            var missing = Clips.Where(c => !clips.ContainsKey(c)).ToArray(); if (missing.Length > 0) throw new InvalidOperationException("SugaRoll.fbx has no clip for: " + string.Join(", ", missing));
-            string controllerPath = Art + "/SugaRoll.controller"; AssetDatabase.DeleteAsset(controllerPath);
+            string ClipFor(string state) => source.Moves.TryGetValue(state, out var own) ? own : state;
+            var missing = Clips.Select(ClipFor).Where(c => !clips.ContainsKey(c)).ToArray(); if (missing.Length > 0) throw new InvalidOperationException($"{fbx} has no clip for: {string.Join(", ", missing)}");
+            string controllerPath = $"{folder}/{source.Folder}.controller"; AssetDatabase.DeleteAsset(controllerPath);
             var controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath); var machine = controller.layers[0].stateMachine;
-            foreach (var c in Clips) { var s = machine.AddState(c); s.motion = clips[c]; if (c == "Idle") machine.defaultState = s; }
+            foreach (var c in Clips) { var s = machine.AddState(c); s.motion = clips[ClipFor(c)]; if (c == "Idle") machine.defaultState = s; }
+            foreach (var c in clips.Keys.Except(Clips.Select(ClipFor)).OrderBy(c => c, StringComparer.Ordinal)) machine.AddState(c).motion = clips[c];
 
-            // Root moves and mirrors; "Turn" makes him look along +X; the model keeps the rotation it was imported with.
-            var root = new GameObject("SugaRoll"); var turn = new GameObject("Turn").transform; turn.SetParent(root.transform, false); turn.localRotation = Quaternion.Euler(0f, 90f, 0f);
+            // Root moves and mirrors; "Turn" makes the fighter look along +X; the model keeps the rotation it was imported with.
+            var root = new GameObject(source.Folder); var turn = new GameObject("Turn").transform; turn.SetParent(root.transform, false); turn.localRotation = Quaternion.Euler(0f, 90f, 0f);
             var model = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(fbx)); model.transform.SetParent(turn, false);
             foreach (var r in model.GetComponentsInChildren<Renderer>())
             {
                 r.sharedMaterials = r.sharedMaterials.Select(m => m != null && materials.TryGetValue(m.name, out var ours) ? ours : throw new InvalidOperationException($"{r.name} uses an unknown material: {(m == null ? "none" : m.name)}")).ToArray();
-                if (r.sharedMaterials.Contains(materials["SR_Ink"])) r.shadowCastingMode = ShadowCastingMode.Off;
+                if (r.sharedMaterials.Contains(ink)) r.shadowCastingMode = ShadowCastingMode.Off;
                 if (r is SkinnedMeshRenderer skin) skin.updateWhenOffscreen = true;
             }
             var animator = model.GetComponent<Animator>(); if (animator == null) animator = model.AddComponent<Animator>();
             animator.runtimeAnimatorController = controller; animator.applyRootMotion = false; animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-            root.AddComponent<FighterView>().Animator = animator;
-            var prefab = PrefabUtility.SaveAsPrefabAsset(root, Art + "/SugaRoll.prefab"); UnityEngine.Object.DestroyImmediate(root);
+            var view = root.AddComponent<FighterView>(); view.Animator = animator; view.Stride = source.Stride; view.AttackFace = source.AttackFace;
+            var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{folder}/{source.Folder}.prefab"); UnityEngine.Object.DestroyImmediate(root);
 
-            string path = Data + "/SugaRoll.asset"; var def = AssetDatabase.LoadAssetAtPath<FighterDefinition>(path);
-            if (def == null)
-            {
-                def = ScriptableObject.CreateInstance<FighterDefinition>(); var s = def.Stats; s.Id = "suga-roll"; s.DisplayName = "SUGA-ROLL";
-                s.Light.Name = "Jab"; s.Heavy.Name = "Slipper Kick"; s.CrouchLight.Name = "Low Slide"; s.Air.Name = "Falling Phone"; s.Special.Name = "All In";
-                AssetDatabase.CreateAsset(def, path);
-            }
+            string path = $"{Data}/{source.Folder}.asset"; var def = AssetDatabase.LoadAssetAtPath<FighterDefinition>(path);
+            if (def == null) { def = ScriptableObject.CreateInstance<FighterDefinition>(); def.Stats = source.Stats(); def.Accent = source.Accent; AssetDatabase.CreateAsset(def, path); }
             def.Prefab = prefab.GetComponent<FighterView>(); EditorUtility.SetDirty(def); return def;
         }
 
-        static FighterRoster BuildRoster(FighterDefinition first)
+        static FighterRoster BuildRoster(FighterDefinition[] cast)
         {
             string path = Data + "/Roster.asset"; var r = AssetDatabase.LoadAssetAtPath<FighterRoster>(path);
             if (r == null) { r = ScriptableObject.CreateInstance<FighterRoster>(); AssetDatabase.CreateAsset(r, path); }
-            if (!r.Fighters.Contains(first)) r.Fighters.Insert(0, first);
+            foreach (var f in cast) if (!r.Fighters.Contains(f)) r.Fighters.Add(f);
             EditorUtility.SetDirty(r); return r;
         }
 
