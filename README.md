@@ -1,6 +1,6 @@
 # Revolusyon
 
-A one-on-one fighting game made with Unity. The fighters so far are SUGA-ROLL, BOY BAKAL and MARITES.
+A one-on-one fighting game made with Unity. The fighters so far are SUGA-ROLL, BOY BAKAL, MARITES and LOLA VOLTA.
 
 > **Status:** first version, not yet opened in Unity. The fight rules are tested; the scenes, controls and visuals are not.
 
@@ -54,8 +54,10 @@ dotnet run --project Tools/CoreTests
 
 ## Animations
 
-`export_sugaroll.py`, `export_boybakal.py` and `export_marites.py` in `Tools/Blender` make the FBX files. The key poses of the last two are in `boybakal_moves.py` and `marites_moves.py`.
+`export_sugaroll.py`, `export_boybakal.py`, `export_marites.py` and `export_lolavolta.py` in `Tools/Blender` make the FBX files. The key poses of the last three are in `boybakal_moves.py`, `marites_moves.py` and `lolavolta_moves.py`.
 
 BOY BAKAL has a clip for every move on his design sheet, but only these are playable so far: Pipe Jab (Light), Pile Driver (Heavy), Groundbreaker (crouch + Light), a falling Pile Driver (air) and Demolition Day (Special, needs a full meter). Block plays Pipe Guard. The others wait in his Animator for the rules they need: Heat, locks, sidesteps, throws, parry, roll, buffs and smoke.
 
 MARITES also has a clip for every move on her sheet. Playable so far: Fan Slap (Light), Washboard Slam (Heavy), Soap Spill (crouch + Light), a falling washboard (air) and Laundry Day (Special, needs a full meter). Block plays Washboard Guard. The others wait in her Animator for their rules: Rumors, locks, sidesteps, throws, parry, dodge and the soap on the floor.
+
+LOLA VOLTA rides her e-bike in every clip, and the bike's own bones roll the wheels, steer and fold it into the robot. Playable so far: Bumper Tap (Light), Robo Slam (Heavy), Tail Swing (crouch + Light), a falling bike (air) and High Voltage Wheel (Special, needs a full meter). Block plays Roof Guard. The others wait in her Animator for their rules: Charge, Mecha Lola (with its own idle, walks and attacks), Free Ride, Market Day, High Beam, Live Wire, Quick Charge, parry and dodge. Lightning, light beams and sparks are not made yet.

@@ -39,5 +39,20 @@ namespace Revolusyon.Core
             Air = new MoveData { Name = "Falling Washboard", Level = HitLevel.Overhead, Startup = 8, Active = 7, Recovery = 12, Damage = 90, ChipDamage = 9, Hitstun = 20, HitStop = 7, Knockback = 50, BoxForward = 150, BoxWidth = 850, BoxBottom = 0, BoxHeight = 1000 },
             Special = new MoveData { Name = "Laundry Day", Startup = 18, Active = 12, Recovery = 36, Damage = 380, ChipDamage = 50, Hitstun = 40, Blockstun = 22, HitStop = 14, Knockback = 130, Lunge = 34, MeterCost = 100, MeterGain = 0, BoxWidth = 850, BoxBottom = 0, BoxHeight = 1700 }
         };
+
+        /// <summary>
+        /// Rides a bike, so she is wide and moves fast but jumps low. The robot arm hits hard and starts slowly.
+        /// Damage is her design sheet's number times ten.
+        /// </summary>
+        public static FighterStats LolaVolta() => new FighterStats
+        {
+            Id = "lola-volta", DisplayName = "LOLA VOLTA",
+            WalkForward = 58, WalkBack = 34, JumpSpeed = 120, JumpDrift = 62, Width = 1200, StandHeight = 1700, CrouchHeight = 1350,
+            Light = new MoveData { Name = "Bumper Tap", Startup = 6, Active = 4, Recovery = 12, Damage = 50, ChipDamage = 5, Hitstun = 17, Blockstun = 11, HitStop = 5, Knockback = 60, Lunge = 10, BoxForward = 400, BoxWidth = 750, BoxBottom = 200, BoxHeight = 700 },
+            Heavy = new MoveData { Name = "Robo Slam", Startup = 24, Active = 5, Recovery = 28, Damage = 190, ChipDamage = 20, Hitstun = 30, Blockstun = 19, HitStop = 12, Knockback = 100, Lunge = 6, MeterGain = 16, BoxForward = 400, BoxWidth = 950, BoxBottom = 0, BoxHeight = 1700 },
+            CrouchLight = new MoveData { Name = "Tail Swing", Level = HitLevel.Low, Startup = 13, Active = 6, Recovery = 21, Damage = 90, ChipDamage = 9, Hitstun = 24, Blockstun = 14, HitStop = 7, Knockback = 80, BoxForward = 200, BoxWidth = 1150, BoxBottom = 0, BoxHeight = 500 },
+            Air = new MoveData { Name = "Falling Bike", Level = HitLevel.Overhead, Startup = 9, Active = 8, Recovery = 14, Damage = 100, ChipDamage = 10, Hitstun = 21, HitStop = 8, Knockback = 60, BoxForward = 0, BoxWidth = 1050, BoxBottom = 0, BoxHeight = 900 },
+            Special = new MoveData { Name = "High Voltage Wheel", Startup = 36, Active = 14, Recovery = 40, Damage = 360, ChipDamage = 55, Hitstun = 42, Blockstun = 24, HitStop = 16, Knockback = 140, MeterCost = 100, MeterGain = 0, BoxForward = 400, BoxWidth = 2900, BoxBottom = 0, BoxHeight = 800 }
+        };
     }
 }

@@ -20,7 +20,7 @@ namespace Revolusyon.Tests
 
         [Test] public void Every_preset_is_valid()
         {
-            foreach (var f in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites() }) Assert.AreEqual(0, f.Problems().Count, string.Join(" ", f.Problems()));
+            foreach (var f in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites(), FighterPresets.LolaVolta() }) Assert.AreEqual(0, f.Problems().Count, string.Join(" ", f.Problems()));
         }
 
         [Test] public void Boy_Bakal_hits_harder_and_farther_but_is_slower()
@@ -72,6 +72,29 @@ namespace Revolusyon.Tests
         {
             var a = FighterPresets.Marites().Special; var b = FighterPresets.BoyBakal().Special;
             Assert.AreEqual(100, a.MeterCost); Assert.Less(a.Startup, b.Startup); Assert.Less(Reach(a), Reach(b));
+        }
+
+        [Test] public void Lola_Volta_drives_fast_but_jumps_low()
+        {
+            var lola = FighterPresets.LolaVolta();
+            foreach (var other in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites() })
+            {
+                Assert.Greater(lola.WalkForward, other.WalkForward); Assert.Less(JumpHeight(lola), JumpHeight(other)); Assert.Greater(lola.Width, other.Width);
+                foreach (MoveSlot slot in System.Enum.GetValues(typeof(MoveSlot))) Assert.Greater(Reach(lola.Move(slot)), lola.Width / 2, slot + " reaches past her own bike");
+            }
+        }
+
+        [Test] public void High_voltage_wheel_reaches_farthest_and_can_be_jumped()
+        {
+            var lola = FighterPresets.LolaVolta(); Assert.AreEqual(100, lola.Special.MeterCost);
+            foreach (var other in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites() }) Assert.Greater(Reach(lola.Special), Reach(other.Special));
+            lola.Special.MeterCost = 0; // the meter is not what this test is about
+            foreach (bool jump in new[] { false, true })
+            {
+                var s = Fight(lola, FighterPresets.SugaRoll(), 3000); s.Step(Buttons.Special, N);
+                for (int i = 0; i < 80; i++) s.Step(N, jump && i > 18 && i < 22 ? Buttons.Up : N);
+                Assert.AreEqual(jump ? 1000 : 640, s.Fighters[1].Health);
+            }
         }
 
         [Test] public void Demolition_day_needs_a_full_meter()

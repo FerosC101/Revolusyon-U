@@ -28,6 +28,7 @@ namespace Revolusyon.EditorTools
             public string Folder;                      // under Art, and the name of the FBX
             public string Prefix;                      // of the material names inside the FBX
             public (string Material, string Texture, float Glow)[] Paints;
+            public string SeeThrough;                  // the one paint that is glass, if there is any
             public Func<FighterStats> Stats;
             public Color Accent;
             public float Stride;                       // metres one walk cycle covers
@@ -54,6 +55,12 @@ namespace Revolusyon.EditorTools
                 Folder = "Marites", Prefix = "MT_", Stats = FighterPresets.Marites, Accent = new Color(.72f, .42f, .95f), Stride = .66f, AttackFace = "Rage",
                 Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Props", "T_Props", .34f) },
                 Moves = { ["Light"] = "FanSlap", ["Heavy"] = "WashboardSlam", ["CrouchLight"] = "SoapSpill", ["Special"] = "LaundryDay" }
+            },
+            new FighterSource
+            {
+                Folder = "LolaVolta", Prefix = "LV_", Stats = FighterPresets.LolaVolta, Accent = new Color(.25f, .65f, 1f), Stride = 1.25f, AttackFace = "Rage",
+                Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Bike", "T_Bike", .34f), ("Mech", "T_Mech", .34f), ("Glass", "T_Glass", .34f) }, SeeThrough = "Glass",
+                Moves = { ["Light"] = "BumperTap", ["Heavy"] = "RoboSlam", ["CrouchLight"] = "TailSwing", ["Special"] = "HighVoltageWheel" }
             }
         };
 
@@ -120,13 +127,18 @@ namespace Revolusyon.EditorTools
         }
 
         /// <summary>Mostly the painting itself, with a little scene light on top. This is what keeps the hand-painted look.</summary>
-        static Material Paint(string folder, string name, string texture, float glow)
+        static Material Paint(string folder, string name, string texture, float glow, bool glass)
         {
             var m = Mat($"{folder}/Materials/{name}.mat", "Universal Render Pipeline/Lit");
             var t = AssetDatabase.LoadAssetAtPath<Texture2D>($"{folder}/Textures/{texture}.png"); if (t == null) throw new FileNotFoundException($"Missing texture {folder}/Textures/{texture}.png");
             m.SetTexture("_BaseMap", t); m.SetColor("_BaseColor", new Color(.8f, .8f, .8f)); m.SetFloat("_Smoothness", .12f); m.SetFloat("_Metallic", 0f);
             m.SetTexture("_EmissionMap", t); m.SetColor("_EmissionColor", new Color(glow, glow, glow)); m.EnableKeyword("_EMISSION"); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
             m.SetFloat("_Cull", (float)CullMode.Back);
+            m.SetFloat("_Surface", glass ? 1f : 0f); m.SetFloat("_Blend", 0f); m.SetFloat("_ZWrite", glass ? 0f : 1f);
+            m.SetFloat("_SrcBlend", (float)(glass ? BlendMode.SrcAlpha : BlendMode.One)); m.SetFloat("_DstBlend", (float)(glass ? BlendMode.OneMinusSrcAlpha : BlendMode.Zero));
+            m.SetFloat("_SrcBlendAlpha", 1f); m.SetFloat("_DstBlendAlpha", (float)(glass ? BlendMode.OneMinusSrcAlpha : BlendMode.Zero));
+            if (glass) m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT"); else m.DisableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.SetOverrideTag("RenderType", glass ? "Transparent" : "Opaque"); m.SetShaderPassEnabled("DepthOnly", !glass); m.SetShaderPassEnabled("ShadowCaster", !glass); m.renderQueue = glass ? (int)RenderQueue.Transparent : -1;
             return m;
         }
 
@@ -136,7 +148,7 @@ namespace Revolusyon.EditorTools
         static FighterDefinition BuildFighter(FighterSource source)
         {
             string folder = $"{Art}/{source.Folder}", fbx = $"{folder}/{source.Folder}.fbx";
-            var materials = source.Paints.ToDictionary(p => source.Prefix + p.Material, p => Paint(folder, source.Prefix + p.Material, p.Texture, p.Glow));
+            var materials = source.Paints.ToDictionary(p => source.Prefix + p.Material, p => Paint(folder, source.Prefix + p.Material, p.Texture, p.Glow, p.Material == source.SeeThrough));
             string inkName = source.Prefix + "Ink"; var ink = materials[inkName] = Flat($"{folder}/Materials/{inkName}.mat", "Universal Render Pipeline/Unlit", new Color(.035f, .03f, .035f));
 
             var clips = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<AnimationClip>().Where(c => !c.name.StartsWith("__preview__", StringComparison.Ordinal)).ToDictionary(c => c.name);
