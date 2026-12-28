@@ -95,5 +95,20 @@ namespace Revolusyon.Core
             Air = new MoveData { Name = "Falling Bag", Level = HitLevel.Overhead, Startup = 8, Active = 7, Recovery = 12, Damage = 80, ChipDamage = 8, Hitstun = 20, HitStop = 7, Knockback = 50, BoxForward = 150, BoxWidth = 750, BoxBottom = 0, BoxHeight = 950 },
             Special = new MoveData { Name = "Warehouse Avalanche", Startup = 40, Active = 14, Recovery = 42, Damage = 370, ChipDamage = 55, Hitstun = 42, Blockstun = 24, HitStop = 16, Knockback = 140, MeterCost = 100, MeterGain = 0, BoxWidth = 2200, BoxBottom = 0, BoxHeight = 1900 }
         };
+
+        /// <summary>
+        /// Slow and very wide, and nothing he owns is small: a jab with the ring, a waist-high rubber stamp, and one the size of a building.
+        /// Damage is his design sheet's number times ten where the sheet has the move.
+        /// </summary>
+        public static FighterStats MayorCashiano() => new FighterStats
+        {
+            Id = "mayor-cashiano", DisplayName = "MAYOR CASHIANO BULSA",
+            WalkForward = 34, WalkBack = 30, JumpSpeed = 125, JumpDrift = 44, Width = 900, StandHeight = 1700, CrouchHeight = 1300,
+            Light = new MoveData { Name = "Ring Jab", Startup = 6, Active = 3, Recovery = 11, Damage = 50, ChipDamage = 5, Hitstun = 17, Blockstun = 11, HitStop = 5, Knockback = 50, BoxWidth = 560, BoxBottom = 1100, BoxHeight = 400 },
+            Heavy = new MoveData { Name = "Rubber Stamp", Startup = 25, Active = 5, Recovery = 31, Damage = 200, ChipDamage = 20, Hitstun = 30, Blockstun = 19, HitStop = 13, Knockback = 100, Lunge = 6, MeterGain = 16, BoxWidth = 850, BoxBottom = 0, BoxHeight = 1700 },
+            CrouchLight = new MoveData { Name = "Loafer Kick", Level = HitLevel.Low, Startup = 9, Active = 4, Recovery = 15, Damage = 50, ChipDamage = 5, Hitstun = 18, Blockstun = 11, HitStop = 5, Knockback = 50, BoxWidth = 420, BoxBottom = 0, BoxHeight = 450 },
+            Air = new MoveData { Name = "Falling Mayor", Level = HitLevel.Overhead, Startup = 9, Active = 8, Recovery = 14, Damage = 100, ChipDamage = 10, Hitstun = 21, HitStop = 8, Knockback = 55, BoxForward = 100, BoxWidth = 800, BoxBottom = 0, BoxHeight = 1000 },
+            Special = new MoveData { Name = "APPROVED!", Startup = 41, Active = 12, Recovery = 43, Damage = 400, ChipDamage = 60, Hitstun = 42, Blockstun = 24, HitStop = 18, Knockback = 140, MeterCost = 100, MeterGain = 0, BoxWidth = 2350, BoxBottom = 0, BoxHeight = 1900 }
+        };
     }
 }

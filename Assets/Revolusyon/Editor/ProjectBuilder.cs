@@ -86,6 +86,12 @@ namespace Revolusyon.EditorTools
                 Folder = "Hoardencia", Prefix = "HD_", Stats = FighterPresets.Hoardencia, Accent = new Color(.72f, .2f, .24f), Stride = .62f, AttackFace = "Grin_Confident",
                 Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Props", "T_Props", .34f), ("Glow", "T_Glow", 1f), ("Glass", "T_Glass", .34f) }, SeeThrough = "Glass", // Glow: streaks and dust. Glass: the cake lids
                 Moves = { ["Light"] = "ElbowOut", ["Heavy"] = "FamilySize", ["CrouchLight"] = "WetFloor", ["Special"] = "WarehouseAvalanche" }
+            },
+            new FighterSource
+            {
+                Folder = "MayorCashiano", Prefix = "MC_", Stats = FighterPresets.MayorCashiano, Accent = new Color(.86f, .66f, .2f), Stride = .55f, AttackFace = "Rage",
+                Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Props", "T_Props", .34f), ("Glow", "T_Glow", 1f) }, // Glow: red ink and mark, dust, camera flashes, siren beams, streaks
+                Moves = { ["Light"] = "RingJab", ["Heavy"] = "RubberStamp", ["CrouchLight"] = "LoaferKick", ["Special"] = "Approved" }
             }
         };
 

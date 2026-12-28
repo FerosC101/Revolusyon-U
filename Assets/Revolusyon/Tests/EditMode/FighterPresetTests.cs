@@ -20,7 +20,7 @@ namespace Revolusyon.Tests
 
         [Test] public void Every_preset_is_valid()
         {
-            foreach (var f in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites(), FighterPresets.LolaVolta(), FighterPresets.Promptita(), FighterPresets.TomasTagay(), FighterPresets.Hoardencia() }) Assert.AreEqual(0, f.Problems().Count, string.Join(" ", f.Problems()));
+            foreach (var f in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites(), FighterPresets.LolaVolta(), FighterPresets.Promptita(), FighterPresets.TomasTagay(), FighterPresets.Hoardencia(), FighterPresets.MayorCashiano() }) Assert.AreEqual(0, f.Problems().Count, string.Join(" ", f.Problems()));
         }
 
         [Test] public void Boy_Bakal_hits_harder_and_farther_but_is_slower()
@@ -77,7 +77,7 @@ namespace Revolusyon.Tests
         [Test] public void Mecha_Lola_is_big_and_slow_and_jumps_low()
         {
             var lola = FighterPresets.LolaVolta();
-            foreach (var other in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites(), FighterPresets.Promptita(), FighterPresets.TomasTagay(), FighterPresets.Hoardencia() })
+            foreach (var other in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites(), FighterPresets.Promptita(), FighterPresets.TomasTagay(), FighterPresets.Hoardencia(), FighterPresets.MayorCashiano() })
             {
                 Assert.Less(lola.WalkForward, other.WalkForward); Assert.Greater(lola.StandHeight, other.StandHeight); Assert.Less(JumpHeight(lola), JumpHeight(other)); Assert.Greater(lola.Width, other.Width);
                 foreach (MoveSlot slot in System.Enum.GetValues(typeof(MoveSlot))) Assert.Greater(Reach(lola.Move(slot)), lola.Width / 2, slot + " reaches past her own body");
@@ -86,13 +86,13 @@ namespace Revolusyon.Tests
 
         [Test] public void Everyone_can_still_jump_over_Mecha_Lola()
         {
-            foreach (var other in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites(), FighterPresets.Promptita(), FighterPresets.TomasTagay(), FighterPresets.Hoardencia() }) Assert.Greater(JumpHeight(other), FighterPresets.LolaVolta().StandHeight * 6 / 10, other.DisplayName);
+            foreach (var other in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites(), FighterPresets.Promptita(), FighterPresets.TomasTagay(), FighterPresets.Hoardencia(), FighterPresets.MayorCashiano() }) Assert.Greater(JumpHeight(other), FighterPresets.LolaVolta().StandHeight * 6 / 10, other.DisplayName);
         }
 
         [Test] public void High_voltage_wheel_reaches_farthest_and_can_be_jumped()
         {
             var lola = FighterPresets.LolaVolta(); Assert.AreEqual(100, lola.Special.MeterCost);
-            foreach (var other in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites(), FighterPresets.Promptita(), FighterPresets.TomasTagay(), FighterPresets.Hoardencia() }) Assert.Greater(Reach(lola.Special), Reach(other.Special));
+            foreach (var other in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites(), FighterPresets.Promptita(), FighterPresets.TomasTagay(), FighterPresets.Hoardencia(), FighterPresets.MayorCashiano() }) Assert.Greater(Reach(lola.Special), Reach(other.Special));
             lola.Special.MeterCost = 0; // the meter is not what this test is about
             foreach (bool jump in new[] { false, true })
             {
@@ -105,7 +105,7 @@ namespace Revolusyon.Tests
         [Test] public void Masterpiece_is_slow_and_wide_and_cannot_be_jumped()
         {
             var p = FighterPresets.Promptita(); Assert.AreEqual(100, p.Special.MeterCost);
-            foreach (var other in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites(), FighterPresets.LolaVolta(), FighterPresets.TomasTagay(), FighterPresets.Hoardencia() }) Assert.Greater(p.Special.Startup, other.Special.Startup, other.DisplayName);
+            foreach (var other in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites(), FighterPresets.LolaVolta(), FighterPresets.TomasTagay(), FighterPresets.Hoardencia(), FighterPresets.MayorCashiano() }) Assert.Greater(p.Special.Startup, other.Special.Startup, other.DisplayName);
             p.Special.MeterCost = 0; // the meter is not what this test is about
             foreach (bool jump in new[] { false, true })
             {
@@ -168,6 +168,29 @@ namespace Revolusyon.Tests
                 var s = Fight(h, FighterPresets.SugaRoll(), 2300); s.Step(Buttons.Special, N);
                 for (int i = 0; i < 80; i++) s.Step(N, jump && i > 22 && i < 26 ? Buttons.Up : N);
                 Assert.AreEqual(630, s.Fighters[1].Health);
+            }
+        }
+
+        [Test] public void Ring_jab_is_quick_and_rubber_stamp_is_slow_and_heavy()
+        {
+            var m = FighterPresets.MayorCashiano(); Assert.Less(m.Light.Startup * 4, m.Heavy.Startup);
+            var s = Fight(m, FighterPresets.SugaRoll(), 800); s.Step(Buttons.Light, N);
+            for (int i = 0; i < 40; i++) s.Step(N, N);
+            Assert.AreEqual(950, s.Fighters[1].Health);
+            s = Fight(m, FighterPresets.SugaRoll(), 1050); s.Step(Buttons.Heavy, N);
+            for (int i = 0; i < 65; i++) s.Step(N, N);
+            Assert.AreEqual(800, s.Fighters[1].Health);
+        }
+
+        [Test] public void Approved_covers_the_ground_and_the_air()
+        {
+            var m = FighterPresets.MayorCashiano(); Assert.AreEqual(100, m.Special.MeterCost);
+            m.Special.MeterCost = 0; // the meter is not what this test is about
+            foreach (bool jump in new[] { false, true })
+            {
+                var s = Fight(m, FighterPresets.SugaRoll(), 2400); s.Step(Buttons.Special, N);
+                for (int i = 0; i < 80; i++) s.Step(N, jump && i > 22 && i < 26 ? Buttons.Up : N);
+                Assert.AreEqual(600, s.Fighters[1].Health);
             }
         }
 
