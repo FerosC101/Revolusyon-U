@@ -44,8 +44,8 @@ namespace Revolusyon.Game
             float step = _state.ActionStep; string clip; float t;
             switch (_state.Action)
             {
-                case FighterAction.WalkForward: clip = "WalkForward"; t = Loop(step, 26); break;
-                case FighterAction.WalkBack: clip = "WalkBack"; t = Loop(step, 32); break;
+                case FighterAction.WalkForward: clip = "WalkForward"; t = Loop(step, 20); break; // one step cycle covers about 0.95 m, so the feet grip the ground
+                case FighterAction.WalkBack: clip = "WalkBack"; t = Loop(step, 26); break;
                 case FighterAction.Crouch: clip = "Crouch"; t = Loop(step, 80); break;
                 case FighterAction.Jump: clip = "Jump"; t = JumpTime(); break;
                 case FighterAction.Block: case FighterAction.Blockstun: clip = _state.Crouching ? "BlockCrouch" : "Block"; t = 0f; break;

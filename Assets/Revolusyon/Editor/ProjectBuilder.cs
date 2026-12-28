@@ -85,15 +85,13 @@ namespace Revolusyon.EditorTools
         }
 
         /// <summary>Mostly the painting itself, with a little scene light on top. This is what keeps the hand-painted look.</summary>
-        static Material Paint(string name, string texture, float glow = .6f, bool cutout = false)
+        static Material Paint(string name, string texture, float glow = .34f)
         {
             var m = Mat($"{Art}/Materials/{name}.mat", "Universal Render Pipeline/Lit");
             var t = AssetDatabase.LoadAssetAtPath<Texture2D>($"{Art}/Textures/{texture}.png"); if (t == null) throw new FileNotFoundException("Missing texture " + texture);
-            m.SetTexture("_BaseMap", t); m.SetColor("_BaseColor", new Color(.52f, .52f, .52f)); m.SetFloat("_Smoothness", .12f); m.SetFloat("_Metallic", 0f);
+            m.SetTexture("_BaseMap", t); m.SetColor("_BaseColor", new Color(.8f, .8f, .8f)); m.SetFloat("_Smoothness", .12f); m.SetFloat("_Metallic", 0f);
             m.SetTexture("_EmissionMap", t); m.SetColor("_EmissionColor", new Color(glow, glow, glow)); m.EnableKeyword("_EMISSION"); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
-            m.SetFloat("_Cull", (float)(cutout ? CullMode.Off : CullMode.Back));
-            if (!cutout) return m;
-            m.SetFloat("_AlphaClip", 1f); m.SetFloat("_Cutoff", .5f); m.EnableKeyword("_ALPHATEST_ON"); m.renderQueue = (int)RenderQueue.AlphaTest; m.doubleSidedGI = true;
+            m.SetFloat("_Cull", (float)CullMode.Back);
             return m;
         }
 
@@ -106,7 +104,7 @@ namespace Revolusyon.EditorTools
             var materials = new Dictionary<string, Material>
             {
                 ["SR_Skin"] = Paint("SR_Skin", "T_Skin"), ["SR_Cloth"] = Paint("SR_Cloth", "T_Cloth"), ["SR_Props"] = Paint("SR_Props", "T_Props"),
-                ["SR_Hair"] = Paint("SR_Hair", "T_Hair", .6f, true), ["SR_PhoneScreen"] = Paint("SR_PhoneScreen", "T_Screen", 1.15f),
+                ["SR_Hair"] = Paint("SR_Hair", "T_Hair"), ["SR_PhoneScreen"] = Paint("SR_PhoneScreen", "T_Screen", 1.15f),
                 ["SR_Ink"] = Flat(Art + "/Materials/SR_Ink.mat", "Universal Render Pipeline/Unlit", new Color(.035f, .03f, .035f))
             };
 
