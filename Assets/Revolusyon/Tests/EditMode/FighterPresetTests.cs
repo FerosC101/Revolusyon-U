@@ -194,6 +194,23 @@ namespace Revolusyon.Tests
             }
         }
 
+        [Test] public void Mecha_punch_hits_crouching_fighters()
+        {
+            foreach (var other in new[] { FighterPresets.SugaRoll(), FighterPresets.Marites(), FighterPresets.Hoardencia() })
+            {
+                var s = Fight(FighterPresets.LolaVolta(), other, 1200);
+                s.Step(Buttons.Light, Buttons.Down);
+                for (int i = 0; i < 30; i++) s.Step(N, Buttons.Down);
+                Assert.Less(s.Fighters[1].Health, other.MaxHealth, other.DisplayName);
+            }
+        }
+
+        [Test] public void Every_special_needs_a_full_meter()
+        {
+            foreach (var f in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites(), FighterPresets.LolaVolta(), FighterPresets.Promptita(), FighterPresets.TomasTagay(), FighterPresets.Hoardencia(), FighterPresets.MayorCashiano() })
+                Assert.AreEqual(100, f.Special.MeterCost, f.DisplayName);
+        }
+
         [Test] public void Demolition_day_needs_a_full_meter()
         {
             var s = Fight(FighterPresets.BoyBakal(), FighterPresets.SugaRoll(), 1500);

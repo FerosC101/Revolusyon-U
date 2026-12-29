@@ -30,19 +30,19 @@ Every fighter uses the same buttons. "Forward" is toward the opponent. The numbe
 
 | | SUGA-ROLL | BOY BAKAL | MARITES | LOLA VOLTA |
 |---|---|---|---|---|
-| Light | Jab (50) | Pipe Jab (60) | Fan Slap (40) | Mecha Punch (70) |
-| Forward + Light | - | Steel Swing (100) | Towel Whip (70) | Tail Swing (90) |
-| Heavy | Slipper Kick (110) | Pile Driver (220) | Washboard Slam (170) | Mecha Slam (190) |
-| Forward + Heavy | Slow Spin (160) | Late Shift (180) | Wait, There's More! (150) | Left Signal, Right Turn (160) |
-| Down + Light | Low Slide (40) | Groundbreaker (120) | Soap Spill (50) | Mecha Sweep (90) |
+| Light | Jab (50) | Pipe Jab (60) | Fan Slap (40) | Mecha Punch (75) |
+| Forward + Light | - | Steel Swing (100) | Towel Whip (70) | Tail Swing (100) |
+| Heavy | Slipper Kick (140) | Pile Driver (220) | Washboard Slam (170) | Mecha Slam (200) |
+| Forward + Heavy | Slow Spin (160) | Late Shift (180) | Wait, There's More! (150) | Left Signal, Right Turn (175) |
+| Down + Light | Low Slide (40) | Groundbreaker (120) | Soap Spill (50) | Mecha Sweep (95) |
 | Down + Heavy | Lever Pull (180) | - | - | - |
 | Light or Heavy in the air | Falling Phone (80) | Falling Pile Driver (110) | Falling Washboard (90) | Mecha Drop (110) |
-| Forward + Special | Reel Shot (120) | Pipe Toss (140) | Spread Rumor (60) | - |
+| Forward + Special | Reel Shot (100) | Pipe Toss (140) | Spread Rumor (70) | - |
 | Back + Special | Power Bank Boost | Smoke Break | Eavesdrop | Quick Charge |
-| Down + Special | Coin Scatter (100) | Energy Splash (80) | Fan Gust (80) | - |
-| Special | All In (220) | Demolition Day (400) | Laundry Day (380) | High Voltage Wheel (360) |
-| Block + Special | Jackpot 777 (350) | Overtime | Talk of the Town (280) | - |
-| Block + Light | Borrow Money (70) | Site Eviction (100) | Ear Pinch (80) | Free Ride (90) |
+| Down + Special | Coin Scatter (90) | Energy Splash (80) | Fan Gust (90) | - |
+| Special | All In (325) | Demolition Day (400) | Laundry Day (365) | High Voltage Wheel (360) |
+| Block + Special | Jackpot 777 (310) | Overtime | Talk of the Town (280) | - |
+| Block + Light | Borrow Money (70) | Site Eviction (100) | Ear Pinch (80) | Free Ride (105) |
 | Block + Heavy | Double or Nothing | Hard Hat Parry | Talk to the Fan | Horn Blast |
 | Block + Up | Lucky Slip | Duck and Roll | Who, Me? | Sudden U-Turn |
 | Forward, forward | Chase the Loss | Bulldoze | Rush to the Scene | Full Throttle |
@@ -51,27 +51,27 @@ Every fighter uses the same buttons. "Forward" is toward the opponent. The numbe
 | | PROMPTITA | TOMAS TAGAY | HOARDENCIA | MAYOR CASHIANO BULSA |
 |---|---|---|---|---|
 | Light | Phone Flash (40) | Lazy Backhand (50) | Elbow Out (50) | Ring Jab (50) |
-| Forward + Light | Sleeve Slash (80) | Chair Swing (90) | Bag Swing (90) | Briefcase Swing (90) |
+| Forward + Light | Sleeve Slash (90) | Chair Swing (90) | Bag Swing (90) | Briefcase Swing (105) |
 | Heavy | Heel Drop (170) | Belly Flop (200) | Family Size (180) | Rubber Stamp (200) |
-| Forward + Heavy | Loading... (150) | Fake Nap (170) | Checking the Label (150) | Under Review (160) |
-| Down + Light | Low Swipe (40) | Clog Kick (50) | Wet Floor (50) | Loafer Kick (50) |
-| Down + Heavy | - | Drinking Buddy (150) | Cart Shove (130) | Ribbon Cutting (120) |
+| Forward + Heavy | Loading... (155) | Fake Nap (170) | Checking the Label (150) | Under Review (170) |
+| Down + Light | Low Swipe (48) | Clog Kick (50) | Wet Floor (50) | Loafer Kick (55) |
+| Down + Heavy | - | Drinking Buddy (150) | Cart Shove (120) | Ribbon Cutting (130) |
 | Light or Heavy in the air | Falling Heel (80) | Falling Belly (100) | Falling Bag (80) | Falling Mayor (100) |
-| Forward + Special | Winged Cat (120) | Flying Chair (130) | Bundt Bomb (110) | Red Tape (80) |
+| Forward + Special | Winged Cat (120) | Flying Chair (125) | Bundt Bomb (100) | Red Tape (95) |
 | Back + Special | Golden Wall | Bottoms Up | Free Taste | Bodyguard |
-| Down + Special | Copy-Paste (80) | Beer Spray (80) | Choco Roller (60) | Bribe (50) |
+| Down + Special | Copy-Paste (95) | Beer Spray (80) | Choco Roller (60) | Bribe (80) |
 | Special | Masterpiece (360) | Karaoke Night (340) | Warehouse Avalanche (370) | APPROVED! (400) |
 | Block + Special | Duplicate | Last Round (420) | Panic Buying (320) | New Ordinance |
-| Block + Light | Forced Selfie (70) | Come Here (100) | That's Mine! (70) | Shakedown (80) |
+| Block + Light | Forced Selfie (80) | Come Here (100) | That's Mine! (70) | Shakedown (100) |
 | Block + Heavy | Access Denied | Towel Snap | Members Only | Request Denied |
 | Block + Up | Glitch Out | Drunken Sway | Aisle Dodge | No Comment |
 | Forward, forward | Fast Forward | Chair Slide | Doors Open | Motorcade |
 | Back, back | Backspace | Not Today | Wrong Aisle | Official Leave |
 
-- **Special** and **Block + Special** are the big moves. They need a full meter; SUGA-ROLL's All In needs half.
+- **Special** and **Block + Special** are the big moves. They need a full meter.
 - **Skills** (a direction + Special) need no meter, but lock for a few seconds after use. The three small lamps next to the meter show which are ready.
 - **Grabs** go through a block, but miss someone in the air and lose to a strike. **Parries** stop a strike and stun the attacker, but do not stop a grab. **Dodges** avoid everything for a moment.
-- **Moves without damage** help in another way. Power Bank Boost and Eavesdrop fill the meter. Quick Charge fills it a little and adds damage. Smoke Break, Golden Wall and Bodyguard swallow one strike. Overtime and Duplicate add damage for some seconds. Bottoms Up heals and adds damage. Free Taste heals. New Ordinance locks the opponent's skills for 7 seconds; Spread Rumor, Talk of the Town and Red Tape also lock them for a while.
+- **Moves without damage** help in another way. Power Bank Boost and Eavesdrop fill the meter. Quick Charge fills it a little and adds damage. Smoke Break, Golden Wall and Bodyguard swallow one strike (Bodyguard also adds a little meter). Overtime and Duplicate add damage for some seconds. Bottoms Up heals and adds damage. Free Taste heals. New Ordinance locks the opponent's skills for 7 seconds and adds damage; Spread Rumor, Talk of the Town and Red Tape also lock them for a while.
 - Falling attacks, and some low kicks, are not on the design sheets. They fill places every fighter needs.
 
 ## How it fits together

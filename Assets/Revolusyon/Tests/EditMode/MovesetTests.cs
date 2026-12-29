@@ -120,7 +120,7 @@ namespace Revolusyon.Tests
         [Test] public void Boost_is_lost_when_interrupted()
         {
             var s = Fight(900); s.Step(L | Buttons.Special, N); s.Step(N, Buttons.Light); Run(s, 60); Assert.Less(s.Fighters[0].Meter, 20);
-            var free = Fight(6000); free.Step(L | Buttons.Special, N); Run(free, 60); Assert.AreEqual(35, free.Fighters[0].Meter);
+            var free = Fight(6000); free.Step(L | Buttons.Special, N); Run(free, 60); Assert.AreEqual(25, free.Fighters[0].Meter);
         }
 
         [Test] public void Shield_swallows_one_strike()
