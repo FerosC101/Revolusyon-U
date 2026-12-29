@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Revolusyon.Core
 {
     public enum MatchPhase { Intro, Fighting, RoundEnd, MatchEnd }
-    public enum FightEventType { RoundStart, FightStart, AttackStarted, Hit, Blocked, KnockOut, TimeUp, RoundOver, MatchOver }
+    public enum FightEventType { RoundStart, FightStart, AttackStarted, Hit, Blocked, Parried, Shielded, Boosted, KnockOut, TimeUp, RoundOver, MatchOver }
 
     /// <summary>Something that happened this step, for sound, effects and menus. Player is -1 for a draw.</summary>
     public readonly struct FightEvent
@@ -28,7 +28,7 @@ namespace Revolusyon.Core
     public sealed class MatchSim
     {
         public const int StepsPerSecond = 60;
-        const int BufferSteps = 6, StunFriction = 4;
+        const int BufferSteps = 6, StunFriction = 4, TapSteps = 14;
         const Buttons AttackButtons = Buttons.Light | Buttons.Heavy | Buttons.Special;
 
         public readonly MatchConfig Config;
@@ -90,8 +90,18 @@ namespace Revolusyon.Core
         static void ReadButtons(FighterState f, InputFrame input, bool listen)
         {
             // Previous is kept outside the fight too, so a button held through the intro does not count as a press.
-            var pressed = input.Held & ~f.Previous & AttackButtons;
+            var fresh = input.Held & ~f.Previous; var pressed = fresh & AttackButtons;
             f.Previous = input.Held;
+            if (f.TapLeft > 0) f.TapLeft--;
+            if (f.DashLeft > 0) f.DashLeft--;
+            // The same direction pressed twice quickly asks for a dash. Up pressed while blocking asks for a dodge.
+            int side = ((fresh & Buttons.Right) != 0 ? 1 : 0) - ((fresh & Buttons.Left) != 0 ? 1 : 0);
+            if (listen && side != 0)
+            {
+                if (f.TapLeft > 0 && f.TapDirection == side) { f.DashDirection = side; f.DashLeft = BufferSteps; f.TapLeft = 0; }
+                else { f.TapDirection = side; f.TapLeft = TapSteps; }
+            }
+            if (listen && (fresh & Buttons.Up) != 0 && input.Has(Buttons.Block)) pressed |= Buttons.Up;
             if (listen && pressed != Buttons.None) { f.Buffered = pressed; f.BufferLeft = BufferSteps; }
             else if (f.BufferLeft > 0 && --f.BufferLeft == 0) f.Buffered = Buttons.None;
         }
@@ -100,12 +110,16 @@ namespace Revolusyon.Core
         {
             var f = Fighters[index]; var other = Fighters[1 - index];
             f.ActionStep++;
+            for (int i = 0; i < f.Locks.Length; i++) if (f.Locks[i] > 0) f.Locks[i]--;
+            if (f.PowerLeft > 0 && --f.PowerLeft == 0) f.PowerPercent = 0;
+            if (f.ShieldLeft > 0) f.ShieldLeft--;
 
             switch (f.Action)
             {
                 case FighterAction.Attack:
                     var move = f.CurrentMove;
                     if (!f.Airborne) f.VelocityX = f.ActionStep < move.Startup + move.Active ? move.Lunge * f.Facing : 0;
+                    if (move.Kind == MoveKind.Boost && f.ActionStep == move.Startup + move.Active) Boost(index, f, other, move);
                     if (f.ActionStep >= move.Total) f.Restart(f.Airborne ? FighterAction.Jump : FighterAction.Idle);
                     break;
                 case FighterAction.Hitstun:
@@ -133,9 +147,8 @@ namespace Revolusyon.Core
             if (other.X != f.X) f.Facing = other.X > f.X ? 1 : -1;
             f.Crouching = input.Has(Buttons.Down);
 
-            if ((f.Buffered & Buttons.Special) != 0 && f.Meter >= f.Stats.Special.MeterCost) { StartMove(index, f, MoveSlot.Special); return; }
-            if ((f.Buffered & Buttons.Heavy) != 0) { StartMove(index, f, MoveSlot.Heavy); return; }
-            if ((f.Buffered & Buttons.Light) != 0) { StartMove(index, f, f.Crouching ? MoveSlot.CrouchLight : MoveSlot.Light); return; }
+            var wanted = Wanted(f, input);
+            if (wanted.HasValue) { StartMove(index, f, wanted.Value); return; }
 
             if (input.Has(Buttons.Block)) f.Set(FighterAction.Block);
             else if (input.Has(Buttons.Up) && !f.Crouching)
@@ -152,11 +165,61 @@ namespace Revolusyon.Core
             }
         }
 
+        /// <summary>
+        /// The move the pressed buttons ask for, or null. Holding a direction or block changes what a button does;
+        /// a fighter without that move uses the plain one, and a locked skill does nothing.
+        /// </summary>
+        static MoveSlot? Wanted(FighterState f, InputFrame input)
+        {
+            bool block = input.Has(Buttons.Block), forward = input.Horizontal == f.Facing, back = input.Horizontal == -f.Facing;
+            if (f.DashLeft > 0 && !block && !f.Crouching)
+            {
+                var dash = f.DashDirection == f.Facing ? MoveSlot.Dash : MoveSlot.BackDash;
+                if (f.Ready(dash)) return dash;
+            }
+            MoveSlot plain, turned;
+            if ((f.Buffered & Buttons.Special) != 0)
+            {
+                plain = MoveSlot.Special;
+                turned = block ? MoveSlot.Super2 : f.Crouching ? MoveSlot.SkillDown : forward ? MoveSlot.SkillForward : back ? MoveSlot.SkillBack : plain;
+            }
+            else if ((f.Buffered & Buttons.Heavy) != 0)
+            {
+                plain = MoveSlot.Heavy;
+                turned = block ? MoveSlot.Parry : f.Crouching ? MoveSlot.CrouchHeavy : forward ? MoveSlot.ForwardHeavy : plain;
+            }
+            else if ((f.Buffered & Buttons.Light) != 0)
+            {
+                plain = f.Crouching ? MoveSlot.CrouchLight : MoveSlot.Light;
+                turned = block ? MoveSlot.Grab : !f.Crouching && forward ? MoveSlot.ForwardLight : plain;
+            }
+            else if ((f.Buffered & Buttons.Up) != 0) plain = turned = MoveSlot.Dodge;
+            else return null;
+
+            var slot = f.Stats.Move(turned) != null ? turned : plain;
+            return f.Ready(slot) ? slot : (MoveSlot?)null;
+        }
+
+        void Boost(int index, FighterState f, FighterState other, MoveData m)
+        {
+            f.Meter = Math.Min(FighterState.MaxMeter, f.Meter + m.SelfMeter); f.Health = Math.Min(f.Stats.MaxHealth, f.Health + m.SelfHeal);
+            if (m.PowerSteps > 0) { f.PowerLeft = m.PowerSteps; f.PowerPercent = m.PowerPercent; }
+            if (m.ShieldSteps > 0) f.ShieldLeft = m.ShieldSteps;
+            Hinder(other, m);
+            Events.Add(new FightEvent(FightEventType.Boosted, index, 0, f.X, f.Y));
+        }
+
+        static void Hinder(FighterState d, MoveData m)
+        {
+            d.Meter = Math.Max(0, d.Meter - m.MeterSteal);
+            if (m.LockFoe > 0) foreach (var s in new[] { MoveSlot.SkillForward, MoveSlot.SkillBack, MoveSlot.SkillDown }) d.Locks[(int)s] = Math.Max(d.Locks[(int)s], m.LockFoe);
+        }
+
         void StartMove(int index, FighterState f, MoveSlot slot)
         {
-            f.MoveSlot = slot; f.Restart(FighterAction.Attack); f.HasHit = false; f.Buffered = Buttons.None; f.BufferLeft = 0;
+            f.MoveSlot = slot; f.Restart(FighterAction.Attack); f.HasHit = false; f.Buffered = Buttons.None; f.BufferLeft = f.DashLeft = f.TapLeft = 0;
             if (slot != MoveSlot.CrouchLight) f.Crouching = false;
-            f.Meter -= f.CurrentMove.MeterCost;
+            f.Meter -= f.CurrentMove.MeterCost; f.Locks[(int)slot] = f.CurrentMove.Cooldown;
             Events.Add(new FightEvent(FightEventType.AttackStarted, index, 0, f.X, f.Y));
         }
 
@@ -198,31 +261,57 @@ namespace Revolusyon.Core
             bool first = Connects(Fighters[0], Fighters[1]), second = Connects(Fighters[1], Fighters[0]);
             var m1 = Fighters[0].CurrentMove; var m2 = Fighters[1].CurrentMove;
             bool guard1 = Guards(Fighters[0], m2), guard2 = Guards(Fighters[1], m1);
-            if (first) Apply(0, m1, guard2);
-            if (second) Apply(1, m2, guard1);
+            // A strike beats a grab that lands on the same step.
+            if (first && second && m1.Kind != m2.Kind) { if (m1.Kind == MoveKind.Grab) first = false; else second = false; }
+            if (first) { if (Parries(Fighters[1], m1)) Turn(1, m1); else Apply(0, m1, guard2); }
+            if (second) { if (Parries(Fighters[0], m2)) Turn(0, m2); else Apply(1, m2, guard1); }
         }
 
         static bool Connects(FighterState a, FighterState d)
         {
             if (!a.Attacking || a.HasHit || d.Action == FighterAction.KnockedOut) return false;
             var m = a.CurrentMove;
-            if (!m.IsActive(a.ActionStep)) return false;
-            int near = a.X + a.Facing * m.BoxForward, far = near + a.Facing * m.BoxWidth;
+            if (!m.CanHit || !m.IsActive(a.ActionStep) || d.Safe) return false;
+            if (m.Kind == MoveKind.Grab && (d.Airborne || d.Action == FighterAction.Hitstun || d.Action == FighterAction.Blockstun)) return false;
+            int near = a.X + a.Facing * (m.BoxForward + m.BoxTravel * (a.ActionStep - m.Startup)), far = near + a.Facing * m.BoxWidth;
             int left = Math.Min(near, far), right = Math.Max(near, far), bottom = a.Y + m.BoxBottom, half = d.Stats.Width / 2;
             return right > d.X - half && left < d.X + half && bottom + m.BoxHeight > d.Y && bottom < d.Y + d.BodyHeight;
         }
 
         static bool Guards(FighterState d, MoveData m)
         {
-            if (m == null || d.Airborne || (d.Action != FighterAction.Block && d.Action != FighterAction.Blockstun)) return false;
+            if (m == null || m.Kind == MoveKind.Grab || d.Airborne || (d.Action != FighterAction.Block && d.Action != FighterAction.Blockstun)) return false;
             return m.Level == HitLevel.Mid || (m.Level == HitLevel.Low) == d.Crouching;
+        }
+
+        static bool Parries(FighterState d, MoveData m)
+        {
+            var p = d.CurrentMove;
+            return p != null && p.Kind == MoveKind.Parry && m.Kind == MoveKind.Strike && p.IsActive(d.ActionStep);
+        }
+
+        /// <summary>A parry: the attacker is the one who reels.</summary>
+        void Turn(int parrier, MoveData strike)
+        {
+            var d = Fighters[parrier]; var a = Fighters[1 - parrier]; var p = d.CurrentMove;
+            a.HasHit = true; d.Meter = Math.Min(FighterState.MaxMeter, d.Meter + p.MeterGain); HitStop = Math.Max(HitStop, p.HitStop);
+            // The parrier recovers at once, so there is time to answer.
+            d.Restart(FighterAction.Idle);
+            if (!a.Airborne) { a.StunLength = p.Hitstun; a.VelocityX = -a.Facing * p.Knockback / 2; a.Restart(FighterAction.Hitstun); }
+            Events.Add(new FightEvent(FightEventType.Parried, parrier, 0, (a.X + d.X) / 2, a.Y + strike.BoxBottom + strike.BoxHeight / 2));
         }
 
         void Apply(int attacker, MoveData m, bool guarded)
         {
             var a = Fighters[attacker]; var d = Fighters[1 - attacker];
             a.HasHit = true;
-            int damage = guarded ? m.ChipDamage : m.Damage;
+            if (!guarded && m.Kind == MoveKind.Strike && d.ShieldLeft > 0)
+            {
+                d.ShieldLeft = 0; HitStop = Math.Max(HitStop, m.HitStop);
+                Events.Add(new FightEvent(FightEventType.Shielded, 1 - attacker, 0, d.X, d.Y)); return;
+            }
+            int damage = guarded ? m.ChipDamage : m.Damage + (a.PowerLeft > 0 ? m.Damage * a.PowerPercent / 100 : 0);
+            if (!guarded) Hinder(d, m);
             d.Health = Math.Max(0, d.Health - damage);
             a.Meter = Math.Min(FighterState.MaxMeter, a.Meter + (guarded ? m.MeterGain / 2 : m.MeterGain));
             if (guarded) d.Meter = Math.Min(FighterState.MaxMeter, d.Meter + m.MeterGain / 2);
@@ -278,6 +367,8 @@ namespace Revolusyon.Core
                     Add(f.X); Add(f.Y); Add(f.VelocityX); Add(f.VelocityY); Add(f.Facing); Add(f.Health); Add(f.Meter); Add(f.RoundsWon);
                     Add((int)f.Action); Add((int)f.MoveSlot); Add(f.ActionStep); Add(f.StunLength); Add((f.Crouching ? 1 : 0) | (f.HasHit ? 2 : 0) | (f.AirAttackUsed ? 4 : 0));
                     Add((int)f.Previous); Add((int)f.Buffered); Add(f.BufferLeft);
+                    Add(f.TapDirection); Add(f.TapLeft); Add(f.DashDirection); Add(f.DashLeft); Add(f.PowerLeft); Add(f.PowerPercent); Add(f.ShieldLeft);
+                    foreach (int l in f.Locks) Add(l);
                 }
                 return h;
             }

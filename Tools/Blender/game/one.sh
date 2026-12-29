@@ -1,0 +1,2 @@
+# weights, clips and game blend of one fighter:  zsh one.sh Name [fbx]
+cd "${0:A:h}"; B=/Applications/Blender.app/Contents/MacOS/Blender; n=$1; cp ${3:-low}/$n.blend tmp/$n.blend; $B -b tmp/$n.blend -P g1d.py -- $PWD/low/$n.pkl </dev/null >/dev/null 2>&1; ${PY:-python3} g2_rig.py $n 2>&1 </dev/null | grep "^OB\|Error"; case $n in SugaRoll|LolaVolta|Marites|BoyBakal) ${PY:-python3} g2_more.py $n 2>&1 </dev/null | grep '^OB\|Error\|line ';; esac; $B -b tmp/$n.blend -P g3_build.py -- $n $PWD/out $2 </dev/null 2>&1 | grep "OB\|Error\|line "

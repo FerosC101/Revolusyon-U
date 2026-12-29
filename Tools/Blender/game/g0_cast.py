@@ -1,0 +1,48 @@
+"""what each sculpt part becomes in the game model.  part: (map, triangles[, high parts baked with it])  map: Skin Cloth Gear Props Glass"""
+HEAD=dict(face=True)
+CAST={
+'BoyBakal':dict(sculpt='BoyBakal/CHR_BOYBAKAL_v02.blend',old='BoyBakal',pre='BB_',eye=1.61,parts={
+ 'Body':('Skin',21000),'Eye_L':('Skin',420),'Eye_R':('Skin',420),'LashLine':('Skin',160),
+ 'Tank':('Cloth',2600),'Vest':('Cloth',5200),'Pants':('Cloth',6800,'Knee_Threads'),
+ 'Hair':('Gear',2600),'Bandana':('Gear',2600),'Helmet':('Gear',1900,'Helmet_Slots'),'Cigarette':('Gear',140),'Gloves':('Gear',6400),'Boot_L':('Gear',1700,'Laces_L'),'Boot_R':('Gear',1700,'Laces_R'),'Collar_L':('Gear',220),'Collar_R':('Gear',220),'Sole_L':('Gear',260),'Sole_R':('Gear',260),'Tape':('Gear',260),'Cargo_Pocket':('Gear',420),'Rag':('Gear',400),'Rope_Belt':('Gear',2200),'Rosary':('Gear',2000),
+ 'Pipe':('Props',1500),'Bottle':('Props',900)}),
+'SugaRoll':dict(sculpt='SugaRoll/CHR_SUGAROLL_FULLBODY_v07.blend',old='SugaRoll',pre='SR_',eye=1.585,parts={
+ 'Head_Sculpt':('Skin',13000,'Eyebrows'),'Limbs':('Skin',12500),'Eye_L':('Skin',420),'Eye_R':('Skin',420),'LashLine':('Skin',500),
+ 'Hoodie':('Cloth',6000),'Hood':('Cloth',2200),'Tee':('Cloth',2400),'Shorts':('Cloth',3400),'Cuff_L':('Cloth',300),'Cuff_R':('Cloth',300),'HemBand':('Cloth',700),'Placket_L':('Cloth',260),'Placket_R':('Cloth',260),'Tee_Collar':('Cloth',300),
+ 'Hair_Sculpt':('Gear',12500),'Hair_Under':('Gear',500),'ZipTape_L':('Gear',420,'ZipTeeth'),'ZipTape_R':('Gear',420,'ZipTeeth'),'Cord_L':('Gear',180),'Cord_R':('Gear',180),'CordTip_L':('Gear',50),'CordTip_R':('Gear',50),'CordTip_Eyelet_L':('Gear',60),'CordTip_Eyelet_R':('Gear',60),'ZipPull_a':('Gear',60),'ZipPull_b':('Gear',60),'WatchBand':('Gear',260),'WatchBody':('Gear',120),'WatchGlass':('Gear',80),'Slipper_L':('Gear',500),'Slipper_R':('Gear',500),'Strap_L':('Gear',700),'Strap_R':('Gear',700)}),
+'Marites':dict(sculpt='Marites/CHR_MARITES_v01.blend',old='Marites',pre='MT_',eye=1.47,parts={
+ 'Body':('Skin',24000),'Eye_L':('Skin',420),'Eye_R':('Skin',420),'LashLine':('Skin',160),
+ 'Dress':('Cloth',9500),'Dress_Straps':('Cloth',500),'Towel':('Cloth',2600),
+ 'Hair_Shell':('Gear',2600),'Hair_Locks':('Gear',5200),'Hair_Roll':('Gear',900),'Hair_RollLead':('Gear',260),'Claw_Clip':('Gear',900),'Earrings':('Gear',240),'Glasses':('Gear',900),'Roller':('Gear',900),'Safety_Pin':('Gear',160),'Slides':('Gear',2200),
+ 'Glasses_Lens':('Glass',140),'Fan':('Props',900),'Washboard':('Props',1500)}),
+'Promptita':dict(sculpt='Promptita/CHR_PROMPTITA_v01.blend',old='Promptita',pre='PR_',eye=1.515,parts={
+ 'Body':('Skin',24000),'Eye_L':('Skin',420),'Eye_R':('Skin',420),'LashLine':('Skin',160),
+ 'Dress':('Cloth',10500),'Neck_Piping':('Cloth',500),'Placket':('Cloth',300),'Placket_Piping':('Cloth',160),'Pocket':('Cloth',400),'Pocket_Band':('Cloth',80),'Pocket_Piping':('Cloth',160),'Buttons':('Cloth',220),
+ 'Hair_Shell':('Gear',1800),'Hair_Locks':('Gear',10000),'Hair_Line':('Gear',1500),'Earrings':('Gear',360),'Glasses':('Gear',900),'Flip_Flops':('Gear',1800),
+ 'Phone_Case':('Gear',300,'Phone_Buttons'),'Phone_Camera':('Gear',400),'Phone_Grommet':('Gear',80),'Phone_Island':('Gear',160),'Phone_Screen':('Gear',120,'Phone_Sun'),'Phone_Strap':('Gear',400),
+ 'Glasses_Lens':('Glass',300)}),
+'TomasTagay':dict(sculpt='TomasTagay/CHR_TOMASTAGAY_v01.blend',old='TomasTagay',pre='TT_',eye=1.77,parts={
+ 'Body':('Skin',25000,'Brows'),'Eye_L':('Skin',420),'Eye_R':('Skin',420),
+ 'Jersey':('Cloth',5200,'Stitches'),'Insert':('Cloth',500),'Pants':('Cloth',7400,'Knee_Threads'),'Cuffs':('Cloth',1300),'Towel':('Cloth',4200),
+ 'Moustache':('Gear',3600),'Clogs':('Gear',2600),'Soles':('Gear',500),'Earrings':('Gear',400),
+ 'Bottle_Glass':('Props',900,'Bottle_Beer Bottle_Label Bottle_Drops'),'Bottle_Band':('Props',300),'Bottle_Cord':('Props',400),'Chair_Shell':('Props',5200,'Chair_Crack'),'Chair_Staples':('Props',160),'Chair_Wrap':('Props',500)}),
+'Hoardencia':dict(sculpt='Hoardencia/CHR_HOARDENCIA_v01.blend',old='Hoardencia',pre='HD_',eye=1.585,parts={
+ 'Body':('Skin',23000),'Eye_L':('Skin',420),'Eye_R':('Skin',420),'LashLine':('Skin',160),
+ 'Tee':('Cloth',5600),'Leg':('Cloth',6400),'Socks':('Cloth',900),
+ 'Hair_Shell':('Gear',1500),'Hair_Locks':('Gear',11500),'Clips':('Gear',160),'Studs':('Gear',160),'Watch':('Gear',700),'Shoes':('Gear',3000,'Laces'),'Soles':('Gear',900),'Outsoles':('Gear',700),
+ 'Tote':('Props',4200),'Cake_Gold':('Props',2400),'Cake_Choc':('Props',2400),'Dome_Gold':('Glass',900),'Dome_Choc':('Glass',900)}),
+'MayorCashiano':dict(sculpt='MayorCashiano/CHR_MAYORCASHIANO_v01.blend',old='MayorCashiano',pre='MC_',eye=1.595,parts={
+ 'Body':('Skin',22000),'Eye_L':('Skin',420),'Eye_R':('Skin',420),'LashLine':('Skin',160),'Teeth':('Skin',500),'Tongue':('Skin',160),
+ 'Barong':('Cloth',7600),'Sleeves':('Cloth',3400),'Trousers':('Cloth',4600),'Collar':('Cloth',700),'Cuffs':('Cloth',800),'Placket':('Cloth',300),'Pocket':('Cloth',400),
+ 'Hair_Shell':('Gear',1300),'Hair_Locks':('Gear',11500),'Buttons':('Gear',300),'Glasses':('Gear',700),'Pen':('Gear',240),'PocketEnvelope':('Gear',80),'PocketNotes':('Gear',160),'Ring':('Gear',400),'Watch':('Gear',1400),'HorseBits':('Gear',300),'Loafers':('Gear',1800),'LoaferSoles':('Gear',500),
+ 'Lenses':('Glass',120),'Stamp':('Props',2600),'Briefcase':('Props',6000)}),
+'LolaVolta':dict(sculpt='LolaVolta/CHR_LOLAVOLTA_v01.blend',old='LolaVolta',pre='LV_',eye=1.33,parts={
+ 'Body':('Skin',21000),'Eye_L':('Skin',420),'Eye_R':('Skin',420),'LashLine':('Skin',160),
+ 'Blouse':('Cloth',5200),'Pants':('Cloth',4600),'Sleeves':('Cloth',2400),'Socks':('Cloth',1600),
+ 'Hair_Shell':('Gear',2600),'Hair_Locks':('Gear',8500),'Bag':('Gear',1000,'Bag_Zips'),'Bag_Pocket':('Gear',500),'Belt':('Gear',260),'Buckle':('Gear',100),'Buttons':('Gear',120),'Earrings':('Gear',200),'Glasses':('Gear',800),'Visor_Band':('Gear',500),'Visor_Rim':('Gear',300),'Visor_Tab':('Gear',60),'Slides':('Gear',2200),
+ 'Glasses_Lens':('Glass',140),'Visor_Bill':('Glass',700)}),
+}
+SIZE=dict(Skin=2048,Cloth=2048,Gear=2048,Props=1024)
+SPLIT={'Hoardencia':{'Cake_Gold':('M_Dome','Dome_Gold'),'Cake_Choc':('M_Dome','Dome_Choc')}}
+CAST['LolaMech']=dict(sculpt='LolaVolta/MECH_LOLAVOLTA_v01.blend',old='LolaVolta',pre='LV_',eye=9,parts={'Arm_L':('Mech',5600),'Arm_R':('Mech',3400),'Battery':('Mech',700),'Leg_L':('Mech',4000),'Leg_R':('Mech',4000),'Mirrors':('Mech',500),'Torso':('Mech',5200),'Wheel_Arm':('Mech',3000),'Basket':('Mech',2600),'Scooter':('Mech',6000),'Seat':('Mech',400),'Goods':('Mech',4200)})
+SIZE['Mech']=2048

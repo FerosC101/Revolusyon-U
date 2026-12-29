@@ -1,0 +1,13 @@
+old/
+low/
+tex/
+wt/
+out/
+prev/
+tmp/
+moves.json
+l_*.txt
+__pycache__/
+bin/
+obj/
+!fight_recorder/fd.csproj

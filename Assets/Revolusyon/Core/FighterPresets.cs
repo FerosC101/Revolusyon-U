@@ -7,6 +7,7 @@ namespace Revolusyon.Core
         {
             var s = new FighterStats { Id = "suga-roll", DisplayName = "SUGA-ROLL" };
             s.Light.Name = "Jab"; s.Heavy.Name = "Slipper Kick"; s.CrouchLight.Name = "Low Slide"; s.Air.Name = "Falling Phone"; s.Special.Name = "All In";
+            s.More = FighterMoves.SugaRoll();
             return s;
         }
 
@@ -16,7 +17,7 @@ namespace Revolusyon.Core
         /// </summary>
         public static FighterStats BoyBakal() => new FighterStats
         {
-            Id = "boy-bakal", DisplayName = "BOY BAKAL",
+            Id = "boy-bakal", DisplayName = "BOY BAKAL", More = FighterMoves.BoyBakal(),
             WalkForward = 43, WalkBack = 32, JumpSpeed = 125, JumpDrift = 48, Width = 760, StandHeight = 1750, CrouchHeight = 1250,
             Light = new MoveData { Name = "Pipe Jab", Startup = 8, Active = 3, Recovery = 13, Damage = 60, ChipDamage = 6, Hitstun = 18, Blockstun = 12, HitStop = 6, Knockback = 55, BoxWidth = 950, BoxBottom = 1050, BoxHeight = 350 },
             Heavy = new MoveData { Name = "Pile Driver", Startup = 26, Active = 5, Recovery = 30, Damage = 220, ChipDamage = 25, Hitstun = 32, Blockstun = 20, HitStop = 13, Knockback = 110, Lunge = 10, MeterGain = 18, BoxWidth = 1050, BoxBottom = 0, BoxHeight = 1700 },
@@ -31,7 +32,7 @@ namespace Revolusyon.Core
         /// </summary>
         public static FighterStats Marites() => new FighterStats
         {
-            Id = "marites", DisplayName = "MARITES",
+            Id = "marites", DisplayName = "MARITES", More = FighterMoves.Marites(),
             WalkForward = 52, WalkBack = 40, JumpSpeed = 145, JumpDrift = 58, Width = 680, StandHeight = 1650, CrouchHeight = 1200,
             Light = new MoveData { Name = "Fan Slap", Startup = 4, Active = 3, Recovery = 9, Damage = 40, ChipDamage = 4, Hitstun = 15, Blockstun = 10, HitStop = 4, Knockback = 40, BoxWidth = 720, BoxBottom = 1050, BoxHeight = 400 },
             Heavy = new MoveData { Name = "Washboard Slam", Startup = 20, Active = 4, Recovery = 25, Damage = 170, ChipDamage = 18, Hitstun = 28, Blockstun = 18, HitStop = 11, Knockback = 95, Lunge = 9, MeterGain = 15, BoxWidth = 850, BoxBottom = 0, BoxHeight = 1700 },
@@ -46,7 +47,7 @@ namespace Revolusyon.Core
         /// </summary>
         public static FighterStats LolaVolta() => new FighterStats
         {
-            Id = "lola-volta", DisplayName = "LOLA VOLTA",
+            Id = "lola-volta", DisplayName = "LOLA VOLTA", More = FighterMoves.LolaVolta(),
             WalkForward = 32, WalkBack = 24, JumpSpeed = 120, JumpDrift = 44, Width = 1200, StandHeight = 1800, CrouchHeight = 1700, // lower than she looks, so everyone can jump over her
             Light = new MoveData { Name = "Mecha Punch", Startup = 9, Active = 4, Recovery = 15, Damage = 70, ChipDamage = 7, Hitstun = 20, Blockstun = 13, HitStop = 7, Knockback = 70, BoxForward = 400, BoxWidth = 1250, BoxBottom = 1200, BoxHeight = 450 },
             Heavy = new MoveData { Name = "Mecha Slam", Startup = 24, Active = 5, Recovery = 28, Damage = 190, ChipDamage = 20, Hitstun = 30, Blockstun = 19, HitStop = 12, Knockback = 100, Lunge = 6, MeterGain = 16, BoxForward = 400, BoxWidth = 950, BoxBottom = 0, BoxHeight = 1700 },
@@ -57,7 +58,7 @@ namespace Revolusyon.Core
 
         public static FighterStats Promptita() => new FighterStats
         {
-            Id = "promptita", DisplayName = "PROMPTITA",
+            Id = "promptita", DisplayName = "PROMPTITA", More = FighterMoves.Promptita(),
             WalkForward = 44, WalkBack = 42, JumpSpeed = 148, JumpDrift = 50, Width = 680, StandHeight = 1650, CrouchHeight = 1450,
             Light = new MoveData { Name = "Phone Flash", Startup = 5, Active = 3, Recovery = 10, Damage = 40, ChipDamage = 4, Hitstun = 16, Blockstun = 10, HitStop = 4, Knockback = 45, BoxWidth = 660, BoxBottom = 1000, BoxHeight = 550 },
             Heavy = new MoveData { Name = "Heel Drop", Startup = 21, Active = 4, Recovery = 26, Damage = 170, ChipDamage = 18, Hitstun = 28, Blockstun = 18, HitStop = 11, Knockback = 90, Lunge = 6, MeterGain = 15, BoxWidth = 600, BoxBottom = 0, BoxHeight = 1700 },
@@ -72,7 +73,7 @@ namespace Revolusyon.Core
         /// </summary>
         public static FighterStats TomasTagay() => new FighterStats
         {
-            Id = "tomas-tagay", DisplayName = "TOMAS TAGAY",
+            Id = "tomas-tagay", DisplayName = "TOMAS TAGAY", More = FighterMoves.TomasTagay(),
             WalkForward = 35, WalkBack = 28, JumpSpeed = 124, JumpDrift = 46, Width = 860, StandHeight = 1700, CrouchHeight = 1300,
             Light = new MoveData { Name = "Lazy Backhand", Startup = 6, Active = 3, Recovery = 11, Damage = 50, ChipDamage = 5, Hitstun = 17, Blockstun = 11, HitStop = 5, Knockback = 50, BoxWidth = 640, BoxBottom = 1050, BoxHeight = 450 },
             Heavy = new MoveData { Name = "Belly Flop", Startup = 26, Active = 5, Recovery = 32, Damage = 200, ChipDamage = 20, Hitstun = 30, Blockstun = 19, HitStop = 13, Knockback = 105, Lunge = 9, MeterGain = 16, BoxWidth = 800, BoxBottom = 0, BoxHeight = 1100 },
@@ -87,7 +88,7 @@ namespace Revolusyon.Core
         /// </summary>
         public static FighterStats Hoardencia() => new FighterStats
         {
-            Id = "hoardencia", DisplayName = "HOARDENCIA",
+            Id = "hoardencia", DisplayName = "HOARDENCIA", More = FighterMoves.Hoardencia(),
             WalkForward = 46, WalkBack = 38, JumpSpeed = 155, JumpDrift = 56, Width = 700, StandHeight = 1700, CrouchHeight = 1150,
             Light = new MoveData { Name = "Elbow Out", Startup = 5, Active = 3, Recovery = 10, Damage = 50, ChipDamage = 5, Hitstun = 17, Blockstun = 11, HitStop = 5, Knockback = 48, BoxWidth = 550, BoxBottom = 1100, BoxHeight = 400 },
             Heavy = new MoveData { Name = "Family Size", Startup = 22, Active = 5, Recovery = 27, Damage = 180, ChipDamage = 18, Hitstun = 28, Blockstun = 18, HitStop = 12, Knockback = 100, Lunge = 6, MeterGain = 15, BoxWidth = 850, BoxBottom = 0, BoxHeight = 1700 },
@@ -102,7 +103,7 @@ namespace Revolusyon.Core
         /// </summary>
         public static FighterStats MayorCashiano() => new FighterStats
         {
-            Id = "mayor-cashiano", DisplayName = "MAYOR CASHIANO BULSA",
+            Id = "mayor-cashiano", DisplayName = "MAYOR CASHIANO BULSA", More = FighterMoves.MayorCashiano(),
             WalkForward = 34, WalkBack = 30, JumpSpeed = 125, JumpDrift = 44, Width = 900, StandHeight = 1700, CrouchHeight = 1300,
             Light = new MoveData { Name = "Ring Jab", Startup = 6, Active = 3, Recovery = 11, Damage = 50, ChipDamage = 5, Hitstun = 17, Blockstun = 11, HitStop = 5, Knockback = 50, BoxWidth = 560, BoxBottom = 1100, BoxHeight = 400 },
             Heavy = new MoveData { Name = "Rubber Stamp", Startup = 25, Active = 5, Recovery = 31, Damage = 200, ChipDamage = 20, Hitstun = 30, Blockstun = 19, HitStop = 13, Knockback = 100, Lunge = 6, MeterGain = 16, BoxWidth = 850, BoxBottom = 0, BoxHeight = 1700 },

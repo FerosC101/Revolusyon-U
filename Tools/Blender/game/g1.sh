@@ -1,0 +1,1 @@
+cd "${0:A:h}"; n=$1; f=$(python3 -c "import g0_cast;print(g0_cast.CAST['$n']['sculpt'])"); /Applications/Blender.app/Contents/MacOS/Blender -b ../../../Source/Characters/$f -P g1_low.py -- $n $PWD/low/$n.blend $PWD/tex/$n $2 2>&1 | grep "^OB\|Error\|Traceback\|line " 

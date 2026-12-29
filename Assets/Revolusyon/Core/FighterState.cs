@@ -23,10 +23,19 @@ namespace Revolusyon.Core
         /// <summary>Length of the current stun.</summary>
         public int StunLength { get; internal set; }
         public bool Crouching { get; internal set; }
+        /// <summary>Steps left of extra damage, how much extra (percent), and steps left of a shield that swallows one strike.</summary>
+        public int PowerLeft { get; internal set; }
+        public int PowerPercent { get; internal set; }
+        public int ShieldLeft { get; internal set; }
+        /// <summary>Steps until a move can be used again; 0 when it is ready.</summary>
+        public int LockLeft(MoveSlot slot) => Locks[(int)slot];
+        public bool Ready(MoveSlot slot) { var m = Stats.Move(slot); return m != null && Locks[(int)slot] == 0 && Meter >= m.MeterCost; }
+        public bool Safe => Attacking && CurrentMove.IsSafe(ActionStep);
 
         internal bool HasHit, AirAttackUsed;
         internal Buttons Previous, Buffered;
-        internal int BufferLeft;
+        internal int BufferLeft, TapDirection, TapLeft, DashDirection, DashLeft;
+        internal readonly int[] Locks = new int[(int)MoveSlot.BackDash + 1];
 
         public FighterState(FighterStats stats) { Stats = stats; }
 
@@ -48,6 +57,7 @@ namespace Revolusyon.Core
         {
             X = x; Y = 0; VelocityX = VelocityY = 0; Facing = facing; Health = Stats.MaxHealth;
             Restart(FighterAction.Idle); Crouching = HasHit = AirAttackUsed = false; Buffered = Buttons.None; BufferLeft = 0; StunLength = 0;
+            TapDirection = TapLeft = DashDirection = DashLeft = PowerLeft = PowerPercent = ShieldLeft = 0; System.Array.Clear(Locks, 0, Locks.Length);
         }
     }
 }

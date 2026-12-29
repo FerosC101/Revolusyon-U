@@ -7,8 +7,9 @@ namespace Revolusyon.Game
     /// <summary>Health, meter, rounds, timer and announcements.</summary>
     public sealed class FightHud
     {
-        sealed class Side { public RectTransform Health, Trail, Meter; public Image MeterImage; public Image[] Rounds; public float Shown = 1f; public int Direction; }
+        sealed class Side { public RectTransform Health, Trail, Meter; public Image MeterImage; public Image[] Rounds, Skills; public Text Move; public float MoveLeft; public float Shown = 1f; public int Direction; }
 
+        static readonly MoveSlot[] SkillSlots = { MoveSlot.SkillForward, MoveSlot.SkillBack, MoveSlot.SkillDown };
         readonly MatchSim _sim; readonly Side[] _sides = new Side[2]; readonly Text _time, _message; float _messageLeft;
 
         public FightHud(MatchSim sim, FighterDefinition[] picks)
@@ -23,6 +24,10 @@ namespace Revolusyon.Game
                 var m = UiKit.Panel("Meter", root, new Vector2(i, 0f), new Vector2(60 * d, 50), new Vector2(520, 26), UiKit.Ink);
                 s.MeterImage = UiKit.Fill("Bar", m.transform, UiKit.Gold); s.Meter = s.MeterImage.rectTransform;
                 UiKit.Label($"{picks[i].Stats.DisplayName}   {GameSession.PlayerName(i)}", root, a, new Vector2(60 * d, -112), new Vector2(700, 44), 30, UiKit.Paper, i == 0 ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight);
+                // What was just done, and three lamps for the skills: forward, back, down. A dark lamp is still locked.
+                s.Move = UiKit.Label("", root, new Vector2(i, 0f), new Vector2(60 * d, 122), new Vector2(700, 44), 32, UiKit.Paper, i == 0 ? TextAnchor.MiddleLeft : TextAnchor.MiddleRight);
+                s.Skills = new Image[SkillSlots.Length];
+                for (int k = 0; k < s.Skills.Length; k++) s.Skills[k] = UiKit.Panel("Skill", root, new Vector2(i, 0f), new Vector2((60 + k * 46) * d, 86), new Vector2(36, 18), UiKit.Ink);
                 s.Rounds = new Image[sim.Config.RoundsToWin];
                 for (int r = 0; r < s.Rounds.Length; r++) s.Rounds[r] = UiKit.Panel("Round", root, a, new Vector2((816 - r * 42) * d, -116), new Vector2(30, 30), UiKit.Ink);
             }
@@ -39,11 +44,17 @@ namespace Revolusyon.Game
             {
                 case FightEventType.RoundStart: Say(_sim.Round >= _sim.Config.RoundsToWin * 2 - 1 ? "FINAL ROUND" : "ROUND " + _sim.Round, 1.3f); break;
                 case FightEventType.FightStart: Say("FIGHT!", .7f); break;
+                case FightEventType.AttackStarted: // the attack may already be over: a hit can land in the same step
+                    var move = _sim.Fighters[e.Player].CurrentMove; if (move != null) Name(e.Player, move.Name); break;
+                case FightEventType.Parried: Name(e.Player, "PARRY!"); break;
+                case FightEventType.Shielded: Name(e.Player, "SAFE!"); break;
                 case FightEventType.KnockOut: Say("K.O.", 1.8f); break;
                 case FightEventType.TimeUp: Say("TIME", 1.8f); break;
                 case FightEventType.MatchOver: Say(e.Player < 0 ? "DRAW" : GameSession.PlayerName(e.Player) + " WINS", 9f); break;
             }
         }
+
+        void Name(int player, string text) { _sides[player].Move.text = text; _sides[player].MoveLeft = 1.2f; }
 
         public void Draw(float dt)
         {
@@ -55,6 +66,8 @@ namespace Revolusyon.Game
                 s.Shown = health > s.Shown ? health : Mathf.MoveTowards(s.Shown, health, dt * .35f);
                 Stretch(s.Health, health, s.Direction); Stretch(s.Trail, s.Shown, s.Direction); Stretch(s.Meter, (float)f.Meter / FighterState.MaxMeter, s.Direction);
                 s.MeterImage.color = f.Meter >= f.Stats.Special.MeterCost ? UiKit.Gold : new Color(.55f, .45f, .25f);
+                if (s.MoveLeft > 0f && (s.MoveLeft -= dt) <= 0f) s.Move.text = "";
+                for (int k = 0; k < SkillSlots.Length; k++) { s.Skills[k].gameObject.SetActive(f.Stats.Move(SkillSlots[k]) != null); s.Skills[k].color = f.Ready(SkillSlots[k]) ? UiKit.Gold : UiKit.Ink; }
                 for (int r = 0; r < s.Rounds.Length; r++) s.Rounds[r].color = r < f.RoundsWon ? UiKit.Gold : UiKit.Ink;
             }
         }

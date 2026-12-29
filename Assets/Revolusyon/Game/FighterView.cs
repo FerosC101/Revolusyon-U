@@ -115,7 +115,12 @@ namespace Revolusyon.Game
             string want = null;
             switch (_state.Action)
             {
-                case FighterAction.Attack: want = _state.MoveSlot == MoveSlot.Special ? "Rage" : _attackFace; break;
+                case FighterAction.Attack:
+                    var kind = _state.CurrentMove.Kind;
+                    if (_state.MoveSlot == MoveSlot.Special || _state.MoveSlot == MoveSlot.Super2) want = "Rage";
+                    else if (kind == MoveKind.Dodge) want = "Shock";
+                    else if (kind == MoveKind.Strike || kind == MoveKind.Grab) want = _attackFace;
+                    break;
                 case FighterAction.Hitstun: case FighterAction.KnockedOut: want = "Pain"; break;
                 case FighterAction.Victory: want = "Grin_Confident"; break;
                 default: if (_state.Health * 4 < _state.Stats.MaxHealth) want = "Grin_Desperate"; break;

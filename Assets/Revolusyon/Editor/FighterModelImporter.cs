@@ -12,7 +12,17 @@ namespace Revolusyon.EditorTools
 
         bool Mine => assetPath.StartsWith(Folder, StringComparison.Ordinal) && assetPath.EndsWith(".fbx", StringComparison.OrdinalIgnoreCase);
 
-        public override uint GetVersion() => 5;
+        public override uint GetVersion() => 6;
+
+        /// <summary>Bump maps and masks hold numbers, not colours, so Unity must not treat them as pictures.</summary>
+        void OnPreprocessTexture()
+        {
+            if (!assetPath.StartsWith(Folder, StringComparison.Ordinal)) return;
+            var t = (TextureImporter)assetImporter; t.maxTextureSize = 2048;
+            if (assetPath.EndsWith("_N.png", StringComparison.Ordinal)) t.textureType = TextureImporterType.NormalMap;
+            else if (assetPath.EndsWith("_Mask.png", StringComparison.Ordinal)) t.sRGBTexture = false;
+            else if (assetPath.EndsWith("Glass.png", StringComparison.Ordinal)) t.alphaIsTransparency = true;
+        }
 
         void OnPreprocessModel()
         {

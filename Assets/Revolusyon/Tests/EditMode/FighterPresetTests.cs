@@ -26,7 +26,7 @@ namespace Revolusyon.Tests
         [Test] public void Boy_Bakal_hits_harder_and_farther_but_is_slower()
         {
             var suga = FighterPresets.SugaRoll(); var boy = FighterPresets.BoyBakal();
-            foreach (MoveSlot slot in System.Enum.GetValues(typeof(MoveSlot)))
+            foreach (var slot in new[] { MoveSlot.Light, MoveSlot.Heavy, MoveSlot.CrouchLight, MoveSlot.Air, MoveSlot.Special })
             {
                 var a = boy.Move(slot); var b = suga.Move(slot);
                 Assert.Greater(a.Damage, b.Damage, slot + " damage"); Assert.Greater(Reach(a), Reach(b), slot + " reach"); Assert.Greater(a.Startup, b.Startup, slot + " start-up");
@@ -80,7 +80,7 @@ namespace Revolusyon.Tests
             foreach (var other in new[] { FighterPresets.SugaRoll(), FighterPresets.BoyBakal(), FighterPresets.Marites(), FighterPresets.Promptita(), FighterPresets.TomasTagay(), FighterPresets.Hoardencia(), FighterPresets.MayorCashiano() })
             {
                 Assert.Less(lola.WalkForward, other.WalkForward); Assert.Greater(lola.StandHeight, other.StandHeight); Assert.Less(JumpHeight(lola), JumpHeight(other)); Assert.Greater(lola.Width, other.Width);
-                foreach (MoveSlot slot in System.Enum.GetValues(typeof(MoveSlot))) Assert.Greater(Reach(lola.Move(slot)), lola.Width / 2, slot + " reaches past her own body");
+                foreach (MoveSlot slot in System.Enum.GetValues(typeof(MoveSlot))) if (lola.Move(slot) != null && lola.Move(slot).CanHit) Assert.Greater(Reach(lola.Move(slot)), lola.Width / 2, slot + " reaches past her own body");
             }
         }
 

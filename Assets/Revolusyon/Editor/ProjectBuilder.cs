@@ -27,15 +27,18 @@ namespace Revolusyon.EditorTools
         {
             public string Folder;                      // under Art, and the name of the FBX
             public string Prefix;                      // of the material names inside the FBX
-            public (string Material, string Texture, float Glow)[] Paints;
-            public string SeeThrough;                  // the one paint that is glass, if there is any
+            /// <summary>
+            /// The materials of the model. Each has a painting T_Name.png, and may have T_Name_N.png (bumps) and T_Name_Mask.png (metal and shine).
+            /// Old...: effect pieces that still use the first paintings. Glow: lit from inside. Glass: see-through. Cloth is drawn from both sides.
+            /// </summary>
+            public string Paints;
             public Func<FighterStats> Stats;
             public Color Accent;
             public float Stride;                       // metres one walk cycle covers
             public string AttackFace;
             /// <summary>Clips played one after another when the fighter is picked, before its idle. They must not be used in Moves.</summary>
             public string[] Entrance = Array.Empty<string>();
-            /// <summary>Which clip each game state plays, where the clip has its own name. Clips not used by any state are added under their own name, ready for later moves.</summary>
+            /// <summary>Which clip each basic state plays, where the clip has its own name. The other named moves say which clip they play in Core/FighterMoves.cs. Clips nobody uses are added under their own name, ready for later moves.</summary>
             public Dictionary<string, string> Moves = new Dictionary<string, string>();
         }
 
@@ -44,24 +47,24 @@ namespace Revolusyon.EditorTools
             new FighterSource
             {
                 Folder = "SugaRoll", Prefix = "SR_", Stats = FighterPresets.SugaRoll, Accent = new Color(1f, .72f, .2f), Stride = .95f, AttackFace = "Grin_Confident",
-                Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Props", "T_Props", .34f), ("Hair", "T_Hair", .34f), ("PhoneScreen", "T_Screen", 1.15f) }
+                Paints = "Skin Cloth Gear OldProps Glow PhoneScreen",
             },
             new FighterSource
             {
                 Folder = "BoyBakal", Prefix = "BB_", Stats = FighterPresets.BoyBakal, Accent = new Color(1f, .45f, .12f), Stride = 1.07f, AttackFace = "Rage",
-                Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Props", "T_Props", .34f) },
+                Paints = "Skin Cloth Gear Props Glow",
                 Moves = { ["Light"] = "PipeJab", ["Heavy"] = "PileDriver", ["CrouchLight"] = "Groundbreaker", ["Special"] = "DemolitionDay" }
             },
             new FighterSource
             {
                 Folder = "Marites", Prefix = "MT_", Stats = FighterPresets.Marites, Accent = new Color(.72f, .42f, .95f), Stride = .66f, AttackFace = "Rage",
-                Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Props", "T_Props", .34f) },
+                Paints = "Skin Cloth Gear Props OldProps Glow Glass",
                 Moves = { ["Light"] = "FanSlap", ["Heavy"] = "WashboardSlam", ["CrouchLight"] = "SoapSpill", ["Special"] = "LaundryDay" }
             },
             new FighterSource
             {
                 Folder = "LolaVolta", Prefix = "LV_", Stats = FighterPresets.LolaVolta, Accent = new Color(.25f, .65f, 1f), Stride = 1f, AttackFace = "Rage",
-                Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Bike", "T_Bike", .34f), ("Mech", "T_Mech", .34f), ("Glass", "T_Glass", .34f) }, SeeThrough = "Glass",
+                Paints = "Skin Cloth Gear Mech OldBike Glass OldGlass",
                 Entrance = new[] { "Entrance", "MechaLola" }, // the only place the e-bike is seen; she fights as the robot
                 Moves =
                 {
@@ -72,25 +75,25 @@ namespace Revolusyon.EditorTools
             new FighterSource
             {
                 Folder = "Promptita", Prefix = "PR_", Stats = FighterPresets.Promptita, Accent = new Color(.15f, .85f, .8f), Stride = .58f, AttackFace = "Grin_Confident",
-                Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Glow", "T_Glow", 1f) }, // Glow: the screen and everything her phone makes
+                Paints = "Skin Cloth Gear OldGear Glow Glass",
                 Moves = { ["Light"] = "PhoneFlash", ["Heavy"] = "HeelDrop", ["CrouchLight"] = "LowSwipe", ["Special"] = "Masterpiece" }
             },
             new FighterSource
             {
                 Folder = "TomasTagay", Prefix = "TT_", Stats = FighterPresets.TomasTagay, Accent = new Color(.92f, .62f, .16f), Stride = .65f, AttackFace = "Rage",
-                Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Props", "T_Props", .34f), ("Glow", "T_Glow", 1f) }, // Glow: the song, the beer and the foam
+                Paints = "Skin Cloth Gear Props OldGear OldProps Glow",
                 Moves = { ["Light"] = "LazyBackhand", ["Heavy"] = "BellyFlop", ["CrouchLight"] = "ClogKick", ["Special"] = "KaraokeNight" }
             },
             new FighterSource
             {
                 Folder = "Hoardencia", Prefix = "HD_", Stats = FighterPresets.Hoardencia, Accent = new Color(.72f, .2f, .24f), Stride = .62f, AttackFace = "Grin_Confident",
-                Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Props", "T_Props", .34f), ("Glow", "T_Glow", 1f), ("Glass", "T_Glass", .34f) }, SeeThrough = "Glass", // Glow: streaks and dust. Glass: the cake lids
+                Paints = "Skin Cloth Gear Props OldProps Glow Glass OldGlass",
                 Moves = { ["Light"] = "ElbowOut", ["Heavy"] = "FamilySize", ["CrouchLight"] = "WetFloor", ["Special"] = "WarehouseAvalanche" }
             },
             new FighterSource
             {
                 Folder = "MayorCashiano", Prefix = "MC_", Stats = FighterPresets.MayorCashiano, Accent = new Color(.86f, .66f, .2f), Stride = .55f, AttackFace = "Rage",
-                Paints = new[] { ("Skin", "T_Skin", .34f), ("Cloth", "T_Cloth", .34f), ("Gear", "T_Gear", .34f), ("Props", "T_Props", .34f), ("Glow", "T_Glow", 1f) }, // Glow: red ink and mark, dust, camera flashes, siren beams, streaks
+                Paints = "Skin Cloth Gear Props OldProps Glow Glass",
                 Moves = { ["Light"] = "RingJab", ["Heavy"] = "RubberStamp", ["CrouchLight"] = "LoaferKick", ["Special"] = "Approved" }
             }
         };
@@ -158,13 +161,18 @@ namespace Revolusyon.EditorTools
         }
 
         /// <summary>Mostly the painting itself, with a little scene light on top. This is what keeps the hand-painted look.</summary>
-        static Material Paint(string folder, string name, string texture, float glow, bool glass)
+        static Material Paint(string folder, string prefix, string paint)
         {
+            bool glass = paint.EndsWith("Glass", StringComparison.Ordinal); float glow = paint == "Glow" ? 1f : paint == "PhoneScreen" ? 1.15f : .34f;
+            string name = prefix + paint, texture = paint == "PhoneScreen" ? "T_Screen" : "T_" + paint;
             var m = Mat($"{folder}/Materials/{name}.mat", "Universal Render Pipeline/Lit");
             var t = AssetDatabase.LoadAssetAtPath<Texture2D>($"{folder}/Textures/{texture}.png"); if (t == null) throw new FileNotFoundException($"Missing texture {folder}/Textures/{texture}.png");
             m.SetTexture("_BaseMap", t); m.SetColor("_BaseColor", new Color(.8f, .8f, .8f)); m.SetFloat("_Smoothness", .12f); m.SetFloat("_Metallic", 0f);
             m.SetTexture("_EmissionMap", t); m.SetColor("_EmissionColor", new Color(glow, glow, glow)); m.EnableKeyword("_EMISSION"); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.None;
-            m.SetFloat("_Cull", (float)CullMode.Back);
+            m.SetFloat("_Cull", (float)(paint == "Cloth" ? CullMode.Off : CullMode.Back));
+            var bumps = AssetDatabase.LoadAssetAtPath<Texture2D>($"{folder}/Textures/{texture}_N.png"); var mask = AssetDatabase.LoadAssetAtPath<Texture2D>($"{folder}/Textures/{texture}_Mask.png");
+            m.SetTexture("_BumpMap", bumps); m.SetFloat("_BumpScale", 1f); if (bumps != null) m.EnableKeyword("_NORMALMAP"); else m.DisableKeyword("_NORMALMAP");
+            m.SetTexture("_MetallicGlossMap", mask); if (mask != null) { m.SetFloat("_Smoothness", 1f); m.EnableKeyword("_METALLICSPECGLOSSMAP"); } else m.DisableKeyword("_METALLICSPECGLOSSMAP");
             m.SetFloat("_Surface", glass ? 1f : 0f); m.SetFloat("_Blend", 0f); m.SetFloat("_ZWrite", glass ? 0f : 1f);
             m.SetFloat("_SrcBlend", (float)(glass ? BlendMode.SrcAlpha : BlendMode.One)); m.SetFloat("_DstBlend", (float)(glass ? BlendMode.OneMinusSrcAlpha : BlendMode.Zero));
             m.SetFloat("_SrcBlendAlpha", 1f); m.SetFloat("_DstBlendAlpha", (float)(glass ? BlendMode.OneMinusSrcAlpha : BlendMode.Zero));
@@ -179,16 +187,21 @@ namespace Revolusyon.EditorTools
         static FighterDefinition BuildFighter(FighterSource source)
         {
             string folder = $"{Art}/{source.Folder}", fbx = $"{folder}/{source.Folder}.fbx";
-            var materials = source.Paints.ToDictionary(p => source.Prefix + p.Material, p => Paint(folder, source.Prefix + p.Material, p.Texture, p.Glow, p.Material == source.SeeThrough));
+            var materials = source.Paints.Split(' ').ToDictionary(p => source.Prefix + p, p => Paint(folder, source.Prefix, p));
             string inkName = source.Prefix + "Ink"; var ink = materials[inkName] = Flat($"{folder}/Materials/{inkName}.mat", "Universal Render Pipeline/Unlit", new Color(.035f, .03f, .035f));
 
             var clips = AssetDatabase.LoadAllAssetsAtPath(fbx).OfType<AnimationClip>().Where(c => !c.name.StartsWith("__preview__", StringComparison.Ordinal)).ToDictionary(c => c.name);
+            string dataPath = $"{Data}/{source.Folder}.asset"; var def = AssetDatabase.LoadAssetAtPath<FighterDefinition>(dataPath);
+            if (def == null) { def = ScriptableObject.CreateInstance<FighterDefinition>(); def.Stats = source.Stats(); def.Accent = source.Accent; AssetDatabase.CreateAsset(def, dataPath); }
+            if (def.Stats.More == null || def.Stats.More.Length == 0) def.Stats.More = source.Stats().More; // data made before there were skills
+            var more = def.Stats.More;
             string ClipFor(string state) => source.Moves.TryGetValue(state, out var own) ? own : state;
-            var missing = Clips.Select(ClipFor).Concat(source.Entrance).Where(c => !clips.ContainsKey(c)).ToArray(); if (missing.Length > 0) throw new InvalidOperationException($"{fbx} has no clip for: {string.Join(", ", missing)}");
+            var missing = Clips.Select(ClipFor).Concat(source.Entrance).Concat(more.Select(m => m.Move.Clip)).Where(c => !clips.ContainsKey(c)).ToArray(); if (missing.Length > 0) throw new InvalidOperationException($"{fbx} has no clip for: {string.Join(", ", missing)}");
             string controllerPath = $"{folder}/{source.Folder}.controller"; AssetDatabase.DeleteAsset(controllerPath);
             var controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath); var machine = controller.layers[0].stateMachine;
             foreach (var c in Clips) { var s = machine.AddState(c); s.motion = clips[ClipFor(c)]; if (c == "Idle") machine.defaultState = s; }
-            foreach (var c in clips.Keys.Except(Clips.Select(ClipFor)).OrderBy(c => c, StringComparer.Ordinal)) machine.AddState(Clips.Contains(c) ? "Unused" + c : c).motion = clips[c]; // her bike has its own Idle, which is not the game's Idle
+            foreach (var m in more) machine.AddState(m.Slot.ToString()).motion = clips[m.Move.Clip];
+            foreach (var c in clips.Keys.Except(Clips.Select(ClipFor)).Except(more.Select(m => m.Move.Clip)).OrderBy(c => c, StringComparer.Ordinal)) machine.AddState(Clips.Contains(c) ? "Unused" + c : c).motion = clips[c]; // her bike has its own Idle, which is not the game's Idle
 
             // Root moves and mirrors; "Turn" makes the fighter look along +X; the model keeps the rotation it was imported with.
             var root = new GameObject(source.Folder); var turn = new GameObject("Turn").transform; turn.SetParent(root.transform, false); turn.localRotation = Quaternion.Euler(0f, 90f, 0f);
@@ -204,8 +217,6 @@ namespace Revolusyon.EditorTools
             var view = root.AddComponent<FighterView>(); view.Animator = animator; view.Stride = source.Stride; view.AttackFace = source.AttackFace; view.Entrance = source.Entrance;
             var prefab = PrefabUtility.SaveAsPrefabAsset(root, $"{folder}/{source.Folder}.prefab"); UnityEngine.Object.DestroyImmediate(root);
 
-            string path = $"{Data}/{source.Folder}.asset"; var def = AssetDatabase.LoadAssetAtPath<FighterDefinition>(path);
-            if (def == null) { def = ScriptableObject.CreateInstance<FighterDefinition>(); def.Stats = source.Stats(); def.Accent = source.Accent; AssetDatabase.CreateAsset(def, path); }
             def.Prefab = prefab.GetComponent<FighterView>(); EditorUtility.SetDirty(def); return def;
         }
 
